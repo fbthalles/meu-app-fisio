@@ -1,5 +1,5 @@
 import unittest
-from pdf_laudo import gerar_laudo_html
+from pdf_laudo import gerar_laudo, gerar_laudo_html
 
 
 class LaudoTest(unittest.TestCase):
@@ -51,3 +51,31 @@ class LaudoTest(unittest.TestCase):
     def test_no_effusion_is_a_measured_normal_value(self):
         html = gerar_laudo_html('Fictício', {}, [{'Data':'2026-11-14','Dor':0,'Inchaço':'Nenhum'}])
         self.assertIn('Atual: Grau 0/3 (Nenhum)', html)
+
+    def test_print_a4_rules_signature_and_reset_controls_present(self):
+        html = gerar_laudo_html(
+            "Paciente Fictício",
+            {
+                "Dinamometria_Dir": "Ext:32 | Flex:20",
+                "Dinamometria_Esq": "Ext:40 | Flex:25",
+                "PROMs_Selecionados": ["KOOS"],
+                "KOOS_Pct": 72.5,
+            },
+            [
+                {"Data": "02/11/2026", "Dor": 5, "Flexao": 110, "Extensao": "Déficit de -5°", "Inchaço": "Leve (+)"},
+                {"Data": "16/11/2026", "Dor": 2, "Flexao": 130, "Extensao": "Completa (0°)", "Inchaço": "Nenhum"},
+            ],
+        )
+        self.assertIn("@page", html)
+        self.assertIn("size: A4 portrait", html)
+        self.assertIn("break-after: avoid", html)
+        self.assertIn("section-card section-flow", html)
+        self.assertIn('class="gatekeeper-card"', html)
+        self.assertIn('class="signature-block"', html)
+        self.assertIn("restaurarTextosGenua()", html)
+        self.assertIn("02/11/2026 a 16/11/2026 (2 sessões)", html)
+
+    def test_legacy_fpdf_laudo_returns_valid_pdf_bytes(self):
+        pdf_bytes = gerar_laudo("Paciente Fictício", {"Diagnostico_Clinico": "Pós-op LCA"}, [])
+        self.assertIsInstance(pdf_bytes, bytes)
+        self.assertTrue(pdf_bytes.startswith(b"%PDF"))

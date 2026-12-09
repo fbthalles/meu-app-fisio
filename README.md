@@ -20,19 +20,27 @@ O GENUA é um sistema completo de acompanhamento fisioterapêutico com **3 módu
 
 ## 🏗️ Arquitetura
 
-O app está organizado em **9 módulos** com responsabilidade única, facilitando manutenção e evolução:
+O app está organizado por responsabilidade, separando interface, regras clínicas, geração de laudo, acesso ao Firestore e testes automatizados:
 
 ```
 meu-app-fisio/
-├── streamlit_app.py          ← Entrypoint — orquestra tudo
-├── config.py                 ← Cores, logo, CSS responsivo, helpers (titulo/toast/secao)
-├── firebase_client.py        ← Conexão Firestore + cache TTL 60s
-├── routing.py                ← Portal do cirurgião (deep-link)
-├── ui_login.py               ← Tela de Login
-├── ui_dados_paciente.py      ← Cadastro/seleção de paciente
-├── modulo_avaliacao.py       ← 🔎 Avaliação Inicial
-├── modulo_checkin.py         ← 📝 Check-in Diário
-├── modulo_painel.py          ← 📊 Painel Analítico + PDF
+├── streamlit_app.py          ← Entrypoint — orquestra roteamento e navegação superior
+├── config.py                 ← Paleta GENUA, logo, CSS responsivo, helpers (cabecalho/titulo/toast/secao)
+├── firebase_client.py        ← Conexão Firestore + emulador local + cache granular (TTL 60s)
+├── routing.py                ← Roteamento, persistência de sessão mobile e link do cirurgião
+├── ui_login.py               ← Tela de acesso profissional
+├── ui_dados_paciente.py      ← Cadastro, edição e seleção de pacientes
+├── modulo_avaliacao.py       ← 🔎 Avaliação Inicial (anamnese, exame físico, dinamometria, PROMs, PDF)
+├── modulo_checkin.py         ← 📝 Check-in Diário (EVA, derrame, ADM, gestos funcionais, SANE/GROC/PASS)
+├── modulo_painel.py          ← 📊 Painel Analítico longitudinal + exportação de laudos
+├── ia_clinica.py             ← Regras clínicas explícitas e auditáveis (LSI, estagnação, bandeiras)
+├── pdf_laudo.py              ← Laudo executivo Clean Light editável e pronto para impressão A4/PDF
+├── services/
+│   ├── medidas.py            ← Parsers e cálculos clínicos compartilhados (LSI, derrame, PASS, metas)
+│   ├── patient_context.py    ← Isolamento de sessão entre pacientes/fichas e gravação segura
+│   └── session_resilience.py ← Helpers de resiliência de rascunhos
+├── tests/                    ← Suíte de testes unitários e regressões clínicas/técnicas
+├── docs/                     ← Relatórios de auditoria (P1/P2) e validações do MVP
 ├── requirements.txt          ← Dependências Python
 ├── logo_genua_novo_v2.png    ← Logo institucional
 └── mapa_joelho.png           ← Mapa anatômico interativo
@@ -43,13 +51,16 @@ meu-app-fisio/
 | Quero mexer em… | Vou em… |
 |---|---|
 | Cores, fontes, CSS, logo | `config.py` |
-| Coleções Firebase ou queries | `firebase_client.py` |
-| Portal do cirurgião | `routing.py` |
+| Coleções Firebase, emulador ou cache | `firebase_client.py` |
+| Roteamento e link do cirurgião | `routing.py` |
 | Tela de login | `ui_login.py` |
 | Cadastro de paciente | `ui_dados_paciente.py` |
 | Anamnese, exame físico, PROMs | `modulo_avaliacao.py` |
-| Check-in diário (EVA, ADM, sono) | `modulo_checkin.py` |
-| Dashboard, cérebro clínico, PDF | `modulo_painel.py` |
+| Check-in diário (EVA, ADM, sono, gestos) | `modulo_checkin.py` |
+| Dashboard longitudinal | `modulo_painel.py` |
+| Motor de regras clínicas | `ia_clinica.py` e `services/medidas.py` |
+| Laudo HTML/PDF pronto para impressão | `pdf_laudo.py` |
+| Isolamento de sessão e gravação | `services/patient_context.py` |
 
 ---
 
@@ -75,11 +86,17 @@ cd meu-app-fisio
 # 2. Instale dependências
 pip install -r requirements.txt
 
-# 3. Configure secrets (credenciais Firebase)
-mkdir .streamlit
-echo 'FIREBASE_JSON = """<seu-json-aqui>"""' > .streamlit/secrets.toml
+# 3. Configure secrets (credenciais Firebase ou emulador local de testes)
+mkdir -p .streamlit
+# Para ambiente local de testes (dados fictícios + Firestore Emulator na porta 8080):
+echo 'GENUA_EMULADOR = true' > .streamlit/secrets.toml
+# Ou para conectar ao Firestore real:
+# echo 'FIREBASE_JSON = """<seu-json-aqui>"""' > .streamlit/secrets.toml
 
-# 4. Rode o app
+# 4. Rode a suíte de testes
+python -m unittest discover -s tests
+
+# 5. Rode o app
 streamlit run streamlit_app.py
 ```
 
@@ -99,50 +116,33 @@ O app é hospedado no **Streamlit Cloud** com auto-deploy:
 
 ## 🎯 Roadmap
 
-### ✅ Fase 1 — Fundação UX/UI (concluída)
-- Modularização em 9 arquivos
-- Cache Firebase com TTL 60s + invalidação inteligente
-- CSS responsivo (mobile / tablet / desktop)
-- Lazy load de bibliotecas pesadas (matplotlib, FPDF, PIL)
-- Helpers padronizados: `titulo()`, `toast()`, `secao()`
+### ✅ Fase 1 — Fundação UX/UI e Integridade Clínica (concluída)
+- Modularização da aplicação e serviços compartilhados (`services/medidas.py`, `services/patient_context.py`)
+- Isolamento de sessão entre pacientes e entre fichas (anti-state bleed) e controle de concorrência/idempotência
+- Cache Firestore granular por coleção e paciente (TTL 60s) + lazy load e geração sob demanda de PDFs
+- Rigor clínico auditado: ausência de dado ≠ zero/normal, identificação explícita das versões adaptadas dos PROMs e suíte automatizada de testes
 
-### 🔄 Fase 2 — IA Clínica Baseada em Evidência (em desenvolvimento)
-- **Detector de estagnação** via MCID (Minimal Clinically Important Difference)
-- **Painel de bandeiras** dinâmico (vermelha, amarela, azul, negra)
-- **LSI automático** com thresholds da literatura (Grindem 2016)
-- **Prognóstico por fenótipo** — trajetória paciente × trajetória esperada da literatura
+### ✅ Fase 2 — Painel Longitudinal e Laudo Pronto para Impressão A4/PDF (concluída)
+- Painel analítico responsivo com evolução da dor, ADM, dinamometria (LSI e razão I:Q isométrica) e 6 metas de acompanhamento
+- Laudo executivo Clean Light editável ao clique (`contenteditable`) com paginação A4 (`@page` e `@media print`), controle de quebras, restauração de textos e bloco de assinatura
 
-### ⏳ Fase 3 — Laudo Clínico Premium (planejada)
-- Migração de FPDF para ReportLab
-- Radar chart das subescalas KOOS
-- Comparação visual lado lesado × lado saudável
-- Trajetória paciente sobreposta à literatura
-- QR Code para agendamento de retorno
+### ⏳ Fase 3 — Preparação para Uso Real com Pacientes (próxima etapa)
+- Autenticação real de profissionais e assinatura criptográfica (HMAC + expiração) para sessão e link do cirurgião
+- Identificador único estável por paciente (`paciente_id`) com retrocompatibilidade
+- Revisão de regras de segurança do Firestore, LGPD e testes em dispositivos móveis/impressão física
 
 ---
 
 ## 📚 Referências Científicas
 
-Toda regra clínica do app é fundamentada em literatura peer-reviewed:
-
-| PROM | MCID | Referência |
-|---|---|---|
-| EVA/VAS (dor) | ~2 pontos | Salaffi 2004 |
-| LEFS | 9 pontos | Binkley 1999 |
-| KOOS (por subescala) | 8-10 pontos | Roos 2003 |
-| VISA-P | 13 pontos | Hernandez-Sanchez 2014 |
-| LSI (Alta pós-LCA) | ≥ 90% | Grindem 2016 |
-
-**Princípio inegociável:** IA aqui é *regra clínica explícita e auditável*, nunca LLM gerando parecer.
+Toda regra clínica do app é baseada em regras explícitas e auditáveis (nunca LLM gerando parecer). Versões clínicas adaptadas pela GENUA (`KOOS-12`, `IKDC-5`, `LEFS-10`, `WOMAC-15`) são identificadas explicitamente na interface e nos laudos; metas locais de acompanhamento não substituem critérios multifatoriais de alta clínica.
 
 ---
 
-## 🔒 Privacidade & LGPD
+## 🔒 Privacidade, Segurança & LGPD
 
-- Processamento anonimizado de dados clínicos
-- Finalidade exclusiva de inteligência clínica
-- Portal do cirurgião com token criptografado (base64) para acesso pontual
-- Sem compartilhamento com terceiros
+- ⚠️ **Status atual (MVP / homologação com dados fictícios):** o acesso em `ui_login.py` e os parâmetros Base64 de URL em `routing.py` (`auth` e `token` do portal do cirurgião) são apenas codificação reversível, **não criptografia nem autenticação segura**.
+- Antes de operar com prontuários de pacientes reais, a etapa de autenticação real, assinatura/expiração de tokens e endurecimento das regras do Firestore deve ser concluída.
 
 ---
 

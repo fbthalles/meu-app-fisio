@@ -6,7 +6,6 @@ import numpy as np
 from config import cabecalho, CORES_GENUA, titulo, secao, toast, aplicar_tema_matplotlib
 from firebase_client import conn
 from ia_clinica import analisar_paciente, renderizar_insights, normalizar_diagnostico, _sane_valido, _groc_valido
-from modulo_avaliacao import gerar_pdf_somente_avaliacao
 
 
 # ============================================================
@@ -386,16 +385,41 @@ def render():
                 c_p6.metric("WOMAC", f"{float(av_p.get('WOMAC_Pct', 0) or 0):.1f}%" if "WOMAC" in proms_detectados else "Não aplic.")
 
                 try:
-                    bytes_pdf_so_aval = gerar_pdf_somente_avaliacao(av_p)
-                    st.download_button(
-                        label="📄 Baixar PDF Exclusivo da Avaliação Inicial",
-                        data=bytes_pdf_so_aval,
-                        file_name=f"Avaliacao_GENUA_{p_sel.replace(' ', '_')}.pdf",
-                        mime="application/pdf",
+                    import hashlib
+                    import json
+
+                    av_hash = hashlib.md5(
+                        json.dumps({"p": p_sel, "av": av_p}, sort_keys=True, default=str).encode("utf-8")
+                    ).hexdigest()
+                    cache_painel_pdf = st.session_state.get("_pdf_so_aval_painel_cache")
+                    if (
+                        isinstance(cache_painel_pdf, dict)
+                        and cache_painel_pdf.get("hash") == av_hash
+                        and cache_painel_pdf.get("bytes")
+                    ):
+                        st.download_button(
+                            label="📥 Baixar PDF Exclusivo da Avaliação Inicial",
+                            data=cache_painel_pdf["bytes"],
+                            file_name=f"Avaliacao_GENUA_{p_sel.replace(' ', '_')}.pdf",
+                            mime="application/pdf",
+                            type="secondary",
+                            width="stretch",
+                            key="btn_pdf_so_aval_painel",
+                        )
+                    elif st.button(
+                        "📄 Preparar PDF Exclusivo da Avaliação Inicial",
                         type="secondary",
                         width="stretch",
-                        key="btn_pdf_so_aval_painel"
-                    )
+                        key="btn_prep_pdf_so_aval_painel",
+                    ):
+                        with st.spinner("Preparando PDF exclusivo da Avaliação Inicial..."):
+                            from modulo_avaliacao import gerar_pdf_somente_avaliacao
+
+                            st.session_state["_pdf_so_aval_painel_cache"] = {
+                                "hash": av_hash,
+                                "bytes": gerar_pdf_somente_avaliacao(av_p),
+                            }
+                        st.rerun()
                 except Exception:
                     pass
     else:
@@ -890,7 +914,7 @@ def render():
         )
 
         if st.button("⚙️ GERAR LAUDO EXECUTIVO DE EVOLUÇÃO", width='stretch', type="primary"):
-            with st.spinner("🧠 Compilando laudo clínico Clean Light com 10 sessões, 6 metas de alta e conclusões editáveis..."):
+            with st.spinner("🧠 Compilando laudo clínico Clean Light com 10 sessões, 6 metas de acompanhamento e conclusões editáveis..."):
                 try:
                     import streamlit.components.v1 as components
                     from pdf_laudo import gerar_laudo_html

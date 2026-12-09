@@ -20,11 +20,15 @@ import html
 import re
 import math
 from datetime import datetime
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import numpy as np
-from fpdf import FPDF
+
+
+def _get_plt():
+    """Carrega matplotlib em modo Agg sob demanda apenas ao gerar gráficos."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    return plt
 
 
 # ============================================================
@@ -160,6 +164,7 @@ def _normalizar_entradas(dados_aval, historico):
 
 def _fig_to_base64(fig, dpi=300, facecolor='#FFFFFF'):
     """Converte figura Matplotlib em string Base64 PNG a 300 DPI."""
+    plt = _get_plt()
     buf = io.BytesIO()
     fig.savefig(buf, format='png', dpi=dpi, bbox_inches='tight', facecolor=facecolor)
     buf.seek(0)
@@ -213,6 +218,7 @@ def _gerar_grafico_dor_clean_b64(hist):
     evs = [m[1] for m in marcos]
     x_idx = np.arange(len(labels))
 
+    plt = _get_plt()
     fig, ax = plt.subplots(figsize=(9.0, 2.8))
     fig.patch.set_facecolor('#FFFFFF')
     ax.set_facecolor('#FFFFFF')
@@ -288,6 +294,7 @@ def _gerar_grafico_testes_clean_b64(hist):
     if not nomes_testes:
         return "", [], 0, 0
 
+    plt = _get_plt()
     cores_linhas = ['#103E55', '#16A34A', '#D97706', '#2E8B9A', '#6366F1']
     fig, ax = plt.subplots(figsize=(9.0, 2.9))
     fig.patch.set_facecolor('#FFFFFF')
@@ -366,6 +373,7 @@ def _gerar_grafico_sane_clean_b64(hist, sane_base: float):
 
     x_idx = np.arange(len(labels))
 
+    plt = _get_plt()
     fig, ax = plt.subplots(figsize=(8.8, 2.4))
     fig.patch.set_facecolor('#FFFFFF')
     ax.set_facecolor('#FFFFFF')
@@ -464,16 +472,15 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
     data_emissao = datetime.now().strftime("%d/%m/%Y")
 
     if n_sessoes >= 2:
-        d_ini = _formatar_data_curta(hist[0].get('Data', '')) or str(hist[0].get('Data', ''))[:10]
-        d_fim = _formatar_data_curta(hist[-1].get('Data', '')) or str(hist[-1].get('Data', ''))[:10]
-        try:
-            d_ini = datetime.strptime(str(hist[0].get('Data', ''))[:10], "%Y-%m-%d").strftime("%d/%m/%Y")
-            d_fim = datetime.strptime(str(hist[-1].get('Data', ''))[:10], "%Y-%m-%d").strftime("%d/%m/%Y")
-        except Exception:
-            pass
+        dt_ini = _data_sessao(hist[0].get('Data', ''))
+        dt_fim = _data_sessao(hist[-1].get('Data', ''))
+        d_ini = dt_ini.strftime("%d/%m/%Y") if dt_ini else str(hist[0].get('Data', ''))[:10]
+        d_fim = dt_fim.strftime("%d/%m/%Y") if dt_fim else str(hist[-1].get('Data', ''))[:10]
         periodo_avaliado = f"{d_ini} a {d_fim} ({n_sessoes} sessões)"
     elif n_sessoes == 1:
-        periodo_avaliado = f"1 sessão registrada ({_formatar_data_curta(hist[0].get('Data', ''))})"
+        dt_unica = _data_sessao(hist[0].get('Data', ''))
+        d_unica = dt_unica.strftime("%d/%m/%Y") if dt_unica else _formatar_data_curta(hist[0].get('Data', ''))
+        periodo_avaliado = f"1 sessão registrada ({d_unica})"
     else:
         periodo_avaliado = dados_aval.get("Data_Avaliacao", data_emissao)
 
@@ -587,10 +594,10 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
             _box_conclusao_editavel(cor_st, txt_c) for cor_st, txt_c in conclusoes_testes
         ])
         html_secao_testes = f"""
-        <div class="section-card">
+        <div class="section-card section-flow">
             <div class="section-title">RELACIONAL FUNCIONAL (DOR 0–10 DURANTE O GESTO) — ÚLTIMAS {len(ultimas_10)} SESSÕES</div>
             <img class="chart-img" src="data:image/png;base64,{b64_testes}" alt="Testes Funcionais" />
-            <p>Dor de 0 a 10. Registros antigos por faixa de dor usam valores aproximados.</p>
+            <p class="section-footnote">Dor de 0 a 10. Registros antigos por faixa de dor usam valores aproximados.</p>
             {boxes_conclusao_testes_html}
         </div>
         """
@@ -767,7 +774,7 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
             """
 
         html_secao_prom = f"""
-        <div class="section-card">
+        <div class="section-card section-flow">
             <div class="section-title">QUESTIONÁRIO APLICADO · VERSÃO IDENTIFICADA</div>
             {cards_prom_inner}
         </div>
@@ -969,7 +976,7 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
 
         grid_class_forca = "grid-2" if len(grupos_din_preenchidos) > 1 else ""
         html_secao_forca = f"""
-        <div class="section-card">
+        <div class="section-card section-flow">
             <div class="section-title">FORÇA MUSCULAR ISOMÉTRICA (DINAMOMETRIA · KGF) · LSI & RAZÃO I:Q</div>
             <div class="{grid_class_forca}">
                 {cards_forca_html}
@@ -1058,7 +1065,7 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
                 tag_status = "EM CONSTRUÇÃO"
 
             cards_6_html += f"""
-            <div style="border-left: 4px solid {borda_c}; background: {bg_c}; border-radius: 10px; padding: 10px 14px; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
+            <div class="gatekeeper-card" style="border-left: 4px solid {borda_c}; background: {bg_c}; border-radius: 10px; padding: 10px 14px; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
                     <span style="font-size:12px; font-weight:800; color:#103E55;" contenteditable="true">{_esc(titulo_c)}</span>
                     <span style="background:{cor_icone}; color:#FFFFFF; font-size:9px; font-weight:800; padding:2px 8px; border-radius:99px; white-space:nowrap;">{icone_c} {tag_status}</span>
@@ -1528,6 +1535,74 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
         border-color: var(--genua-secondary);
         box-shadow: 0 0 0 3px rgba(46, 139, 154, 0.15);
     }}
+    .section-footnote {{
+        font-size: 11px;
+        color: var(--text-muted);
+        margin: 4px 0 8px 0;
+    }}
+    .action-buttons {{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }}
+    .btn-reset {{
+        background: #F8FAFC;
+        color: #334155;
+        border: 1px solid #CBD5E1;
+        padding: 9px 14px;
+        border-radius: 99px;
+        font-weight: 700;
+        font-size: 12px;
+        cursor: pointer;
+    }}
+    .btn-reset:hover {{
+        background: #F1F5F9;
+        color: #0F172A;
+    }}
+    .print-tip {{
+        display: block;
+        font-size: 10.5px;
+        color: #64748B;
+        margin-top: 3px;
+    }}
+    .signature-block {{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid #E2E8F0;
+        font-size: 11px;
+        color: #64748B;
+    }}
+    .signature-org {{
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }}
+    .signature-org strong {{
+        color: var(--genua-primary);
+        font-size: 11.5px;
+    }}
+    .signature-line-wrap {{
+        min-width: 240px;
+        text-align: center;
+    }}
+    .signature-line {{
+        border-top: 1px solid #94A3B8;
+        margin-bottom: 6px;
+        height: 1px;
+    }}
+    .signature-prof {{
+        font-size: 11px;
+        font-weight: 600;
+        color: #334155;
+        outline: none;
+        border-radius: 4px;
+        padding: 2px 4px;
+    }}
     .legend-bar {{
         background: #FFFFFF;
         border: 1px solid var(--border-color);
@@ -1553,17 +1628,94 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
         border-radius: 50%;
     }}
 
+    @page {{
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+    }}
     @media print {{
         .no-print {{ display: none !important; }}
-        body {{ padding: 0; background: #FFFFFF !important; }}
-        .section-card, .sub-card, .header-banner {{ break-inside: avoid; box-shadow: none !important; }}
+        html, body {{
+            padding: 0 !important;
+            margin: 0 !important;
+            background: #FFFFFF !important;
+            font-size: 11px;
+        }}
+        .container {{
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }}
+        .header-banner {{
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            box-shadow: none !important;
+        }}
+        .section-card {{
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            box-shadow: none !important;
+        }}
+        .section-card.section-flow {{
+            break-inside: auto;
+            page-break-inside: auto;
+        }}
+        .section-title {{
+            break-after: avoid;
+            page-break-after: avoid;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+        }}
+        .sub-card,
+        .exec-grid,
+        .exec-pill,
+        .conclusion-box,
+        .adm-medidas,
+        .gatekeeper-card,
+        .legend-bar,
+        .signature-block,
+        .ref-banner {{
+            break-inside: avoid;
+            page-break-inside: avoid;
+            box-shadow: none !important;
+        }}
+        .chart-img {{
+            max-height: 210px !important;
+            width: 100% !important;
+            object-fit: contain;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }}
+        [contenteditable="true"],
+        [contenteditable="true"]:hover,
+        [contenteditable="true"]:focus {{
+            outline: none !important;
+            box-shadow: none !important;
+        }}
+        .final-textarea {{
+            min-height: 52px;
+            background: #FFFFFF !important;
+            border-color: #CBD5E1 !important;
+        }}
+        .legend-bar {{
+            padding: 9px 14px;
+            font-size: 10.5px;
+        }}
     }}
     @media (max-width: 768px) {{
+        .action-bar {{ flex-direction: column; align-items: stretch; gap: 10px; }}
+        .action-buttons {{ justify-content: flex-end; flex-wrap: wrap; }}
         .header-banner {{ grid-template-columns: 1fr; }}
         .brand-col {{ border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding-right: 0; padding-bottom: 14px; }}
         .meta-grid {{ grid-template-columns: 1fr 1fr; }}
         .exec-grid {{ grid-template-columns: 1fr 1fr !important; }}
         .grid-2 {{ grid-template-columns: 1fr; }}
+        .signature-block {{ flex-direction: column; align-items: stretch; gap: 14px; }}
     }}
 </style>
 </head>
@@ -1574,8 +1726,12 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
     <div class="action-bar no-print">
         <div style="font-size:12px; color:#475569;">
             💡 <strong>Laudo Interativo GENUA:</strong> Clique em qualquer caixa de <strong>Conclusão</strong>, <strong>Meta</strong> ou no <strong>Resumo Executivo</strong> abaixo para editar o texto antes de imprimir.
+            <span class="print-tip">Configuração recomendada: papel <strong>A4</strong> · ative <strong>Gráficos de fundo</strong> para manter as cores institucionais.</span>
         </div>
-        <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        <div class="action-buttons">
+            <button type="button" class="btn-reset" onclick="restaurarTextosGenua()">↺ Restaurar textos</button>
+            <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        </div>
     </div>
 
     <!-- 1. CABEÇALHO INSTITUCIONAL GENUA -->
@@ -1622,9 +1778,15 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
         <div class="final-textarea" contenteditable="true" spellcheck="false">
             {_esc(conclusao_livre)}
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid #F1F5F9; font-size:11.5px; color:#64748B;">
-            <div><strong>GENUA Instituto de Fisioterapia Esportiva</strong> · Prática Baseada em Evidência</div>
-            <div contenteditable="true">Fisioterapeuta Responsável · Data: {_esc(data_emissao)}</div>
+        <div class="signature-block">
+            <div class="signature-org">
+                <strong>GENUA Instituto de Fisioterapia Esportiva</strong>
+                <span>Perdizes, São Paulo · Prática Baseada em Evidência</span>
+            </div>
+            <div class="signature-line-wrap">
+                <div class="signature-line"></div>
+                <div class="signature-prof" contenteditable="true" spellcheck="false">Fisioterapeuta Responsável · CREFITO · Data: {_esc(data_emissao)}</div>
+            </div>
         </div>
     </div>
 
@@ -1638,6 +1800,20 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
     </div>
 
 </div>
+<script>
+(function() {{
+    var editaveis = document.querySelectorAll('[contenteditable="true"]');
+    var originais = [];
+    for (var i = 0; i < editaveis.length; i++) {{
+        originais.push(editaveis[i].innerHTML);
+    }}
+    window.restaurarTextosGenua = function() {{
+        for (var j = 0; j < editaveis.length; j++) {{
+            editaveis[j].innerHTML = originais[j];
+        }}
+    }};
+}})();
+</script>
 </body>
 </html>"""
     return html_completo
@@ -1646,25 +1822,27 @@ def gerar_laudo_html(paciente_nome, dados_aval=None, historico=None, insights=No
 # ============================================================
 # FUNÇÃO 2: gerar_laudo() — RETROCOMPATIBILIDADE FPDF (BYTES)
 # ============================================================
-class LaudoGenua(FPDF):
-    """PDF FPDF com identidade visual Genua."""
-
-    def header(self):
-        self.set_fill_color(*AZUL_GENUA)
-        self.rect(0, 0, 140, 4, 'F')
-        self.set_fill_color(*TEAL_GENUA)
-        self.rect(140, 0, 70, 4, 'F')
-        self.set_y(8)
-
-    def footer(self):
-        self.set_y(-15)
-        self.set_font('Arial', 'I', 7)
-        self.set_text_color(*CINZA_TEXTO)
-        self.cell(0, 10, f'GENUA Fisioterapia Esportiva - Pagina {self.page_no()}/{{nb}}', 0, 0, 'C')
-
-
 def gerar_laudo(paciente_nome, dados_aval=None, historico=None, insights=None, fenotipo=None, *args, **kwargs):
     """Mantém geração direta de bytes PDF via FPDF2 caso chamada por rotas legadas."""
+    from fpdf import FPDF
+    from fpdf.enums import XPos, YPos
+
+    class LaudoGenua(FPDF):
+        """PDF FPDF com identidade visual Genua."""
+
+        def header(self):
+            self.set_fill_color(*AZUL_GENUA)
+            self.rect(0, 0, 140, 4, 'F')
+            self.set_fill_color(*TEAL_GENUA)
+            self.rect(140, 0, 70, 4, 'F')
+            self.set_y(8)
+
+        def footer(self):
+            self.set_y(-15)
+            self.set_font('Helvetica', 'I', 7)
+            self.set_text_color(*CINZA_TEXTO)
+            self.cell(0, 10, f'GENUA Fisioterapia Esportiva - Pagina {self.page_no()}/{{nb}}', border=0, new_x=XPos.RIGHT, new_y=YPos.TOP, align='C')
+
     dados_aval, hist = _normalizar_entradas(dados_aval, historico)
     pdf = LaudoGenua()
     pdf.alias_nb_pages()
@@ -1674,30 +1852,27 @@ def gerar_laudo(paciente_nome, dados_aval=None, historico=None, insights=None, f
     pdf.set_fill_color(*AZUL_GENUA)
     pdf.rect(10, 10, 190, 22, 'F')
     pdf.set_xy(15, 15)
-    pdf.set_font('Arial', 'B', 15)
+    pdf.set_font('Helvetica', 'B', 15)
     pdf.set_text_color(*BRANCO)
-    pdf.cell(0, 6, f'RELATORIO DE EVOLUCAO GENUA - {_limpar_texto(paciente_nome).upper()}', 0, 1, 'L')
+    pdf.cell(0, 6, f'RELATORIO DE EVOLUCAO GENUA - {_limpar_texto(paciente_nome).upper()}', border=0, new_x=XPos.LMARGIN, new_y=YPos.NEXT, align='L')
     pdf.set_x(15)
-    pdf.set_font('Arial', '', 9)
+    pdf.set_font('Helvetica', '', 9)
     pdf.set_text_color(*TEAL_VIVO)
-    pdf.cell(0, 5, f'Emitido em {datetime.now().strftime("%d/%m/%Y %H:%M")}', 0, 1, 'L')
+    pdf.cell(0, 5, f'Emitido em {datetime.now().strftime("%d/%m/%Y %H:%M")}', border=0, new_x=XPos.LMARGIN, new_y=YPos.NEXT, align='L')
 
     pdf.set_y(38)
-    pdf.set_font('Arial', 'B', 10)
+    pdf.set_font('Helvetica', 'B', 10)
     pdf.set_text_color(*PRETO_TEXTO)
     dx = dados_aval.get('Diagnostico_Clinico', '-')
     lado = dados_aval.get('Lado_Acometido', '-')
     med = dados_aval.get('Medico_Indicador', '-')
     obj = dados_aval.get('Objetivo_Paciente', '-')
     sane_b = dados_aval.get('SANE_Baseline_Pct', 30)
-    pdf.cell(0, 6, f'Diagnostico: {_limpar_texto(dx)} | Lado: {_limpar_texto(lado)} | Indicacao: {_limpar_texto(med)}', 0, 1, 'L')
-    pdf.set_font('Arial', '', 9)
-    pdf.cell(0, 6, f'Objetivo Funcional (SANE Inicial {sane_b}%): {_limpar_texto(obj)}', 0, 1, 'L')
+    pdf.cell(0, 6, f'Diagnostico: {_limpar_texto(dx)} | Lado: {_limpar_texto(lado)} | Indicacao: {_limpar_texto(med)}', border=0, new_x=XPos.LMARGIN, new_y=YPos.NEXT, align='L')
+    pdf.set_font('Helvetica', '', 9)
+    pdf.cell(0, 6, f'Objetivo Funcional (SANE Inicial {sane_b}%): {_limpar_texto(obj)}', border=0, new_x=XPos.LMARGIN, new_y=YPos.NEXT, align='L')
 
-    try:
-        saida = pdf.output(dest='S')
-        if isinstance(saida, str):
-            return saida.encode('latin-1')
-        return bytes(saida)
-    except Exception:
-        return bytes(pdf.output())
+    saida = pdf.output()
+    if isinstance(saida, str):
+        return saida.encode('latin-1', 'replace')
+    return bytes(saida)

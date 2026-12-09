@@ -70,6 +70,9 @@ else:
     db = _cliente_firebase()
 
 
+_pacientes_em_cache: dict[str, set[str]] = {}
+
+
 # ============================================================
 # LEITURA COM CACHE (TTL 60s) — reduz drasticamente travamentos
 # ============================================================
@@ -84,19 +87,33 @@ def _ler_colecao_cached(worksheet: str) -> pd.DataFrame:
 @st.cache_data(ttl=60, show_spinner=False)
 def _ler_paciente_cached(worksheet: str, paciente: str) -> pd.DataFrame:
     """Lê documentos de uma coleção filtrados por paciente. Cache de 60s."""
+    _pacientes_em_cache.setdefault(worksheet, set()).add(paciente)
     docs = db.collection(worksheet).where("Paciente", "==", paciente).stream()
     dados = [{**d.to_dict(), "_doc_id": d.id, "_versao": d.update_time.rfc3339()} for d in docs]
     return pd.DataFrame(dados) if dados else pd.DataFrame()
 
 
-def invalidar_cache(worksheet: str = None):
-    """Limpa o cache. Se worksheet=None, limpa tudo.
+def invalidar_cache(worksheet: str = None, paciente: str = None):
+    """Limpa o cache de forma granular por coleção e (quando informado) por paciente.
 
-    Chame esta função após CADA escrita (add/update) para que a próxima
-    leitura traga os dados frescos.
+    - worksheet=None: limpa todos os caches.
+    - worksheet informado + paciente informado: limpa apenas a coleção e aquele paciente.
+    - worksheet informado + paciente=None: limpa a coleção e todos os pacientes cacheados nela.
     """
-    _ler_colecao_cached.clear()
-    _ler_paciente_cached.clear()
+    if worksheet is None:
+        _ler_colecao_cached.clear()
+        _ler_paciente_cached.clear()
+        _pacientes_em_cache.clear()
+        return
+
+    _ler_colecao_cached.clear(worksheet)
+    if paciente:
+        _ler_paciente_cached.clear(worksheet, paciente)
+        if worksheet in _pacientes_em_cache:
+            _pacientes_em_cache[worksheet].discard(paciente)
+    else:
+        for pac in list(_pacientes_em_cache.pop(worksheet, ())):
+            _ler_paciente_cached.clear(worksheet, pac)
 
 
 # ============================================================
@@ -121,7 +138,7 @@ class FirebaseAdapter:
             colecao.document(doc_id).set(novo_registro, merge=True)
         else:
             colecao.add(novo_registro)
-        invalidar_cache(worksheet)
+        invalidar_cache(worksheet, novo_registro.get("Paciente"))
 
 
 conn = FirebaseAdapter()

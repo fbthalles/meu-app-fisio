@@ -143,7 +143,7 @@ def _fragmento_autosave_checkin():
     if hash_atual != ultimo_hash:
         try:
             gravar_documento(db, "Evolucao", st.session_state, "doc_id_checkin", payload)
-            invalidar_cache("Evolucao")
+            invalidar_cache("Evolucao", payload.get("Paciente"))
             st.session_state["_ultimo_hash_autosave_chk"] = hash_atual
             st.session_state["_horario_autosave_chk"] = datetime.now().strftime("%H:%M:%S")
         except Exception:
@@ -221,7 +221,7 @@ def render():
                     try:
                         doc_id = escolha
                         db.collection("Evolucao").document(doc_id).delete()
-                        invalidar_cache("Evolucao")
+                        invalidar_cache("Evolucao", st.session_state.get("paciente"))
                         st.session_state["confirmar_exclusao_chk"] = False
                         toast("Sessão excluída com sucesso.", "success")
                         st.rerun()
@@ -724,7 +724,7 @@ def render():
             try:
                 gravar_documento(db, "Evolucao", st.session_state, "doc_id_checkin", dados_sessao)
                 st.session_state["autosave_checkin_ativo"] = True
-                invalidar_cache("Evolucao")
+                invalidar_cache("Evolucao", dados_sessao.get("Paciente"))
                 toast("Check-in salvo com sucesso.", "success")
                 st.session_state["_selecionar_checkin_salvo"] = st.session_state["doc_id_checkin"]
                 st.rerun()

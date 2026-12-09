@@ -9,16 +9,11 @@ from services.patient_context import (
 import hashlib
 import io
 import json
+import math
 from datetime import datetime
-from PIL import Image, ImageDraw
 from services.medidas import lados_dinamometria, lsi_dinamometria
 import streamlit as st
 import streamlit.components.v1 as components
-
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from fpdf import FPDF
 
 try:
     from streamlit_image_coordinates import streamlit_image_coordinates
@@ -27,7 +22,7 @@ except (ImportError, Exception):
     _HAS_IMAGE_COORDS = False
 
 from config import cabecalho, CORES_GENUA, titulo, secao, toast
-from firebase_client import db, invalidar_cache
+from firebase_client import conn, db, invalidar_cache
 
 
 # ============================================================
@@ -125,31 +120,8 @@ def _limpar_latin1(texto) -> str:
 
 
 # ============================================================
-# 2. GERADOR DE PDF EXCLUSIVO DA AVALIAÇÃO INICIAL (FPDF2 + MATPLOTLIB)
+# 2. GERADOR DE PDF EXCLUSIVO DA AVALIAÇÃO INICIAL (FPDF2 + MATPLOTLIB LAZY)
 # ============================================================
-class PDFSomenteAvaliacao(FPDF):
-    def header(self):
-        # Barra institucional GENUA (#103E55 e #2E8B9A)
-        self.set_fill_color(16, 62, 85)
-        self.rect(0, 0, 140, 5, "F")
-        self.set_fill_color(46, 139, 154)
-        self.rect(140, 0, 70, 5, "F")
-        self.set_y(10)
-
-    def footer(self):
-        self.set_y(-14)
-        self.set_font("Arial", "I", 7.5)
-        self.set_text_color(100, 116, 139)
-        self.cell(
-            0,
-            10,
-            _limpar_texto_pdf(f"GENUA Instituto de Fisioterapia Esportiva | Laudo Exclusivo de Avaliacao Inicial | Pagina {self.page_no()}/{{nb}}"),
-            0,
-            0,
-            "C",
-        )
-
-
 def _limpar_texto_pdf(txt):
     return _limpar_latin1(txt)
 
@@ -160,6 +132,34 @@ def gerar_pdf_somente_avaliacao(dados_av: dict) -> bytes:
     Cabeçalho GENUA, Anamnese & Objetivo, Exame Físico & Perimetria Segmentada,
     Métricas de Simetria (LSI + Razão I:Q), Gráfico de Força e Resumo da Conduta.
     """
+    from fpdf import FPDF
+    from fpdf.enums import XPos, YPos
+
+    class PDFSomenteAvaliacao(FPDF):
+        def header(self):
+            # Barra institucional GENUA (#103E55 e #2E8B9A)
+            self.set_fill_color(16, 62, 85)
+            self.rect(0, 0, 140, 5, "F")
+            self.set_fill_color(46, 139, 154)
+            self.rect(140, 0, 70, 5, "F")
+            self.set_y(10)
+
+        def footer(self):
+            self.set_y(-14)
+            self.set_font("Helvetica", "I", 7.5)
+            self.set_text_color(100, 116, 139)
+            self.cell(
+                0,
+                10,
+                _limpar_texto_pdf(
+                    f"GENUA Instituto de Fisioterapia Esportiva | Laudo Exclusivo de Avaliacao Inicial | Pagina {self.page_no()}/{{nb}}"
+                ),
+                border=0,
+                new_x=XPos.RIGHT,
+                new_y=YPos.TOP,
+                align="C",
+            )
+
     pdf = PDFSomenteAvaliacao()
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=16)
@@ -169,12 +169,12 @@ def gerar_pdf_somente_avaliacao(dados_av: dict) -> bytes:
     pdf.set_fill_color(16, 62, 85)
     pdf.rect(10, 10, 190, 22, "F")
     pdf.set_xy(14, 13)
-    pdf.set_font("Arial", "B", 14)
+    pdf.set_font("Helvetica", "B", 14)
     pdf.set_text_color(255, 255, 255)
     pac_nome = _limpar_latin1(dados_av.get("Paciente", "Paciente"))
-    pdf.cell(0, 7, f"GENUA | LAUDO DE AVALIACAO CLINICA INICIAL", 0, 1, "L")
+    pdf.cell(0, 7, "GENUA | LAUDO DE AVALIACAO CLINICA INICIAL", border=0, new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="L")
     pdf.set_x(14)
-    pdf.set_font("Arial", "", 9)
+    pdf.set_font("Helvetica", "", 9)
     pdf.set_text_color(165, 243, 252)
     pdf.cell(
         0,
@@ -182,9 +182,10 @@ def gerar_pdf_somente_avaliacao(dados_av: dict) -> bytes:
         _limpar_latin1(
             f"Paciente: {pac_nome}   |   Data: {dados_av.get('Data_Avaliacao', '-')}   |   Lado Acometido: {dados_av.get('Lado_Acometido', '-')}   |   Fenotipo: {dados_av.get('Fenotipo_Clinico', 'Geral')}"
         ),
-        0,
-        1,
-        "L",
+        border=0,
+        new_x=XPos.LMARGIN,
+        new_y=YPos.NEXT,
+        align="L",
     )
 
     pdf.set_y(36)
@@ -193,15 +194,15 @@ def gerar_pdf_somente_avaliacao(dados_av: dict) -> bytes:
         pdf.ln(2)
         pdf.set_fill_color(241, 245, 249)
         pdf.set_text_color(16, 62, 85)
-        pdf.set_font("Arial", "B", 9.5)
-        pdf.cell(0, 7, _limpar_latin1(f"  {titulo_sec.upper()}"), 0, 1, "L", fill=True)
+        pdf.set_font("Helvetica", "B", 9.5)
+        pdf.cell(0, 7, _limpar_latin1(f"  {titulo_sec.upper()}"), border=0, new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="L", fill=True)
         pdf.ln(1.5)
 
     def linha_campo(rotulo: str, valor: str):
-        pdf.set_font("Arial", "B", 8.5)
+        pdf.set_font("Helvetica", "B", 8.5)
         pdf.set_text_color(30, 41, 59)
         pdf.write(4.8, _limpar_latin1(f"{rotulo}: "))
-        pdf.set_font("Arial", "", 8.5)
+        pdf.set_font("Helvetica", "", 8.5)
         pdf.set_text_color(51, 65, 85)
         pdf.write(4.8, _limpar_latin1(f"{valor}\n"))
 
@@ -262,6 +263,10 @@ def gerar_pdf_somente_avaliacao(dados_av: dict) -> bytes:
         # Gera gráfico comparativo de força se houver dinamometria > 0
         din_map = dados_av.get("Dinamometria_Dict", {})
         if isinstance(din_map, dict) and any(float(v or 0) > 0 for v in din_map.values()):
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+
             fig, ax = plt.subplots(figsize=(6.2, 2.3), dpi=150)
             grupos = ["Quadríceps", "Isquiotibiais", "Abdutores", "Adutores"]
             vals_d = [
@@ -308,22 +313,22 @@ def gerar_pdf_somente_avaliacao(dados_av: dict) -> bytes:
     if proms_ap:
         resumo_p = []
         if "KOOS" in proms_ap:
-            resumo_p.append(f"KOOS: {dados_av.get('KOOS_Pct', 0):.1f}%")
+            resumo_p.append(f"KOOS-12 (adaptado): {dados_av.get('KOOS_Pct', 0):.1f}%")
         if "IKDC" in proms_ap:
-            resumo_p.append(f"IKDC: {dados_av.get('IKDC_Pct', 0):.1f}%")
+            resumo_p.append(f"IKDC-5 (adaptado): {dados_av.get('IKDC_Pct', 0):.1f}%")
         if "LEFS" in proms_ap:
-            resumo_p.append(f"LEFS: {dados_av.get('LEFS_Pct', 0):.1f}%")
+            resumo_p.append(f"LEFS-10 (adaptado): {dados_av.get('LEFS_Pct', 0):.1f}%")
         if "Lysholm" in proms_ap:
-            resumo_p.append(f"Lysholm: {dados_av.get('Lysholm_Pts', 0)} pts")
+            resumo_p.append(f"Lysholm (8 itens): {dados_av.get('Lysholm_Pts', 0)} pts")
         if "VISA-P" in proms_ap:
-            resumo_p.append(f"VISA-P: {dados_av.get('VISA_P_Pts', 0)} pts")
+            resumo_p.append(f"VISA-P (8 itens): {dados_av.get('VISA_P_Pts', 0)} pts")
         if "WOMAC" in proms_ap:
-            resumo_p.append(f"WOMAC: {dados_av.get('WOMAC_Pct', 0):.1f}%")
-        linha_campo("Questionarios Validados Aplicados", " | ".join(resumo_p))
+            resumo_p.append(f"WOMAC-15 (adaptado): {dados_av.get('WOMAC_Pct', 0):.1f}%")
+        linha_campo("Questionarios Aplicados (Versao Identificada)", " | ".join(resumo_p))
     linha_campo("Exames Complementares", f"{dados_av.get('Exames_Apresentados', 'Nenhum')} — {dados_av.get('Laudo_Exames', '-')}")
     linha_campo("Resumo da Conduta Clinica / Planejamento", dados_av.get("Conduta_Avaliacao", "Reabilitacao baseada no fenotipo clinico e controle gradual de carga."))
 
-    saida = pdf.output(dest="S")
+    saida = pdf.output()
     if isinstance(saida, str):
         return saida.encode("latin-1", "replace")
     return bytes(saida)
@@ -358,7 +363,7 @@ def _fragmento_autosave_avaliacao():
     if hash_atual != ultimo_hash:
         try:
             gravar_documento(db, "Avaliacao_Inicial", st.session_state, "doc_id_avaliacao", payload)
-            invalidar_cache("Avaliacao_Inicial")
+            invalidar_cache("Avaliacao_Inicial", payload.get("Paciente"))
             st.session_state["_ultimo_hash_autosave"] = hash_atual
             st.session_state["_horario_ultimo_autosave"] = datetime.now().strftime("%H:%M:%S")
         except Exception as e:
@@ -386,8 +391,17 @@ def render():
     avaliacoes_existentes = []
     if "paciente" in st.session_state and st.session_state.paciente:
         try:
-            docs = db.collection("Avaliacao_Inicial").where("Paciente", "==", st.session_state.paciente).stream()
-            avaliacoes_existentes = [{"id": d.id, "versao": d.update_time.rfc3339(), "data": d.to_dict()} for d in docs]
+            df_av_exist = conn.read_paciente("Avaliacao_Inicial", st.session_state.paciente)
+            if not df_av_exist.empty:
+                for rec in df_av_exist.to_dict("records"):
+                    row_dict = {
+                        k: v for k, v in rec.items()
+                        if v is not None and not (isinstance(v, float) and math.isnan(v))
+                    }
+                    doc_id = row_dict.pop("_doc_id", None)
+                    versao = row_dict.pop("_versao", None)
+                    if doc_id:
+                        avaliacoes_existentes.append({"id": doc_id, "versao": versao, "data": row_dict})
             avaliacoes_existentes.sort(
                 key=lambda x: _parse_data_br(x["data"].get("Data_Avaliacao", "01/01/2000")),
                 reverse=True,
@@ -433,7 +447,7 @@ def render():
                     try:
                         doc_id = escolha
                         db.collection("Avaliacao_Inicial").document(doc_id).delete()
-                        invalidar_cache("Avaliacao_Inicial")
+                        invalidar_cache("Avaliacao_Inicial", st.session_state.get("paciente"))
                         st.session_state["confirmar_exclusao_aval"] = False
                         st.session_state.doc_id_avaliacao = None
                         toast("Avaliação excluída com sucesso.", "success")
@@ -652,6 +666,7 @@ def render():
             c_mapa1, c_mapa2 = st.columns([1.2, 1.8], gap="large")
             with c_mapa1:
                 try:
+                    from PIL import Image, ImageDraw
                     img_base = Image.open("mapa_joelho.png").convert("RGB")
                     img_base.thumbnail((350, 600))
                     draw = ImageDraw.Draw(img_base)
@@ -1656,7 +1671,7 @@ def render():
                 with st.spinner("Sincronizando Avaliação Inicial com o Firebase..."):
                     try:
                         gravar_documento(db, "Avaliacao_Inicial", st.session_state, "doc_id_avaliacao", dados_avaliacao)
-                        invalidar_cache("Avaliacao_Inicial")
+                        invalidar_cache("Avaliacao_Inicial", dados_avaliacao.get("Paciente"))
                         st.session_state["_horario_ultimo_autosave"] = datetime.now().strftime("%H:%M:%S")
                         toast("Avaliação Inicial sincronizada com sucesso!", "success")
                         st.session_state["_selecionar_avaliacao_salvo"] = st.session_state["doc_id_avaliacao"]
@@ -1665,16 +1680,42 @@ def render():
                         toast(f"Erro ao comunicar com a base de dados: {e}", "error")
 
     with c_btn_pdf:
-        try:
-            bytes_pdf_aval = gerar_pdf_somente_avaliacao(dados_avaliacao)
-            nome_pac_limpo = str(st.session_state.get("paciente", "paciente")).replace(" ", "_")
+        payload_pdf_hash = hashlib.md5(
+            json.dumps(dados_avaliacao, sort_keys=True, default=str).encode("utf-8")
+        ).hexdigest()
+        cache_pdf_key = "_pdf_somente_avaliacao_cache"
+        cache_pdf = st.session_state.get(cache_pdf_key)
+        pdf_pronto = (
+            isinstance(cache_pdf, dict)
+            and cache_pdf.get("hash") == payload_pdf_hash
+            and bool(cache_pdf.get("bytes"))
+        )
+        nome_pac_limpo = str(st.session_state.get("paciente", "paciente")).replace(" ", "_")
+        nome_arq_pdf = f"Avaliacao_GENUA_{nome_pac_limpo}_{data_aval_input.strftime('%Y%m%d')}.pdf"
+        if pdf_pronto:
             st.download_button(
-                label="📄 EXPORTAR AVALIAÇÃO EM PDF",
-                data=bytes_pdf_aval,
-                file_name=f"Avaliacao_GENUA_{nome_pac_limpo}_{data_aval_input.strftime('%Y%m%d')}.pdf",
+                label="📥 BAIXAR PDF DA AVALIAÇÃO",
+                data=cache_pdf["bytes"],
+                file_name=nome_arq_pdf,
                 mime="application/pdf",
                 type="secondary",
                 width="stretch",
+                key=chave_widget(st.session_state, "avaliacao:baixar_pdf"),
             )
-        except Exception as e:
-            st.error(f"Erro ao preparar PDF da avaliação: {e}")
+        else:
+            if st.button(
+                "📄 GERAR PDF DA AVALIAÇÃO",
+                type="secondary",
+                width="stretch",
+                key=chave_widget(st.session_state, "avaliacao:gerar_pdf"),
+            ):
+                with st.spinner("Gerando PDF exclusivo da Avaliação Inicial..."):
+                    try:
+                        bytes_pdf_aval = gerar_pdf_somente_avaliacao(dados_avaliacao)
+                        st.session_state[cache_pdf_key] = {
+                            "hash": payload_pdf_hash,
+                            "bytes": bytes_pdf_aval,
+                        }
+                        st.rerun()
+                    except Exception as e:
+                        st.error(f"Erro ao preparar PDF da avaliação: {e}")
