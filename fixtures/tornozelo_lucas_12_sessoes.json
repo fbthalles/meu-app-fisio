@@ -1,0 +1,2233 @@
+{
+  "descricao": "Caso integralmente fictício para QA. Sem uso clínico e sem conexão com Firebase. Não é protocolo de reabilitação.",
+  "paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+  "episodio": "demo-lucas-entorse-direita-2026",
+  "records": [
+    {
+      "collection": "Cadastro",
+      "id": "demo-lucas-cadastro",
+      "data": {
+        "Nome": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Idade": 32,
+        "Profissao": "Professor — cenário fictício",
+        "Diagnostico": "Entorse lateral direita grau II, envolvendo predominantemente o ligamento talofibular anterior — hipótese clínica do cenário fictício.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Episodios",
+      "id": "demo-lucas-entorse-direita-2026",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Titulo": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-02",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Avaliacoes",
+      "id": "demo-lucas-entorse-direita-2026-av-01",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Data": "2026-11-02",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Arquivado": false,
+        "QP": "Dor e insegurança ao descer escadas e caminhar em terreno irregular; deseja voltar ao futebol recreativo.",
+        "HMA": "CENÁRIO INTEIRAMENTE FICTÍCIO. Homem de 32 anos, professor, futebol recreativo 2 vezes/semana. Em 29/10/2026 sofreu inversão do tornozelo direito ao aterrissar após disputa de bola. Edema lateral e dificuldade inicial de apoio. Avaliado em serviço médico fictício, sem fratura na radiografia. Evolução criada para testar o GENUA, não constitui protocolo terapêutico.",
+        "Diagnostico": "Entorse lateral direita grau II, envolvendo predominantemente o ligamento talofibular anterior — hipótese clínica do cenário fictício.",
+        "Cirurgia": "Não operado. Uso inicial de tornozeleira funcional. Sem material de síntese ou imobilização gessada.",
+        "Antecedentes": "Entorse direita há 2 anos, com recuperação sem cirurgia. Sem falseios prévios recentes, comorbidades, medicação contínua ou sintomas no tornozelo esquerdo, no cenário simulado.",
+        "Objetivo": "Descer 20 degraus sem corrimão, caminhar 30 minutos e retornar ao futebol com segurança.",
+        "Restricoes": {
+          "Carga": "Carga conforme tolerância",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "02/11/2026 — profissional fictício autoriza testes leves em carga conforme tolerância, com apoio quando necessário. Corrida, saltos e mudanças de direção ainda não liberados. A autorização faz parte do roteiro simulado, não é calculada pelo aplicativo."
+        },
+        "Dor": 5.0,
+        "Dor_24h": 7.0,
+        "Percepcao_Funcao": 40.0,
+        "Meta_Pct": 25.0,
+        "GROC": 0,
+        "PASS": "Não",
+        "Confianca": 3.0,
+        "Mapa_Dor": {
+          "Direito": [
+            "Maléolo lateral",
+            "Seio do tarso",
+            "Região anterior"
+          ],
+          "Esquerdo": []
+        },
+        "Bandeiras": [
+          "Medo de movimento / baixa confiança"
+        ],
+        "Triagem": "Cenário fictício: perfusão, temperatura e sensibilidade preservadas bilateralmente; pele íntegra; sem sinais sistêmicos ou suspeita de trombose. Medo de recidiva discutido. Sem bandeira vermelha identificada nesta avaliação simulada.",
+        "Inspecao": "Marcha antálgica leve, redução do apoio à direita, edema e equimose lateral em resolução. Sensibilidade sobre região do LTFA. Esquerdo sem alteração visível.",
+        "Trofismo": "Discreta redução do trofismo da panturrilha direita e menor recrutamento observado; assimetria de circunferência não atribuída isoladamente à atrofia aguda.",
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 55.0,
+            "Esquerdo": 52.0
+          }
+        },
+        "Perimetria": {
+          "Panturrilha": {
+            "Direito": 35.0,
+            "Esquerdo": 36.5
+          }
+        },
+        "Protocolo_Perimetria": "Panturrilha a 10 cm abaixo da tuberosidade tibial, decúbito dorsal, fita sem compressão. Edema pelo mesmo percurso de figura de oito, mesmo avaliador fictício.",
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 5.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 32.0,
+            "Esquerdo": 50.0
+          },
+          "Inversão": {
+            "Direito": 18.0,
+            "Esquerdo": 35.0
+          },
+          "Eversão": {
+            "Direito": 8.0,
+            "Esquerdo": 15.0
+          }
+        },
+        "Protocolo_ADM": "Goniômetro, ADM ativa; dorsiflexão com joelho flexionado a 90°, demais movimentos sentado. Mesmo posicionamento bilateral e em todas as aferições.",
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 3.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Dinamometria": {
+          "Dorsiflexão": {
+            "Direito": 16.0,
+            "Esquerdo": 25.0
+          },
+          "Flexão plantar": {
+            "Direito": 28.0,
+            "Esquerdo": 40.0
+          },
+          "Inversão": {
+            "Direito": 12.0,
+            "Esquerdo": 20.0
+          },
+          "Eversão": {
+            "Direito": 12.0,
+            "Esquerdo": 20.0
+          }
+        },
+        "Dinamometria_Unidade": "kgf",
+        "Protocolo_Dinamometria": "Dinamômetro manual estabilizado por cinta; sentado, tornozelo neutro. Melhor de 3 tentativas isométricas de 5 s, descanso de 30 s, mesma alavanca por movimento e lado. Força externa em kgf, sem conversão em torque.",
+        "Forca_Manual": {
+          "Dorsiflexão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Flexão plantar": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Inversão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Eversão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          }
+        },
+        "Testes_Especiais": {
+          "Gaveta anterior": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Maior translação com desconforto lateral e fim de curso perceptível."
+          },
+          "Gaveta anterolateral reversa": {
+            "Direito": "Inconclusivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Defesa muscular limita interpretação; repetir quando tolerado."
+          },
+          "Inclinação talar": {
+            "Direito": "Inconclusivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Defesa muscular limita interpretação; repetir quando tolerado."
+          },
+          "Squeeze test — sindesmose": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Rotação externa — sindesmose": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Thompson": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Palpação ligamentar / óssea": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Dor à palpação de LTFA; ausência de dor óssea focal nos pontos examinados."
+          }
+        },
+        "Triagem_Ottawa": "Não aplicável",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 5.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 12.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto ainda não autorizado no roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto ainda não autorizado no roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto ainda não autorizado no roteiro."
+          }
+        },
+        "Resistencia": {
+          "Elevação unipodal do calcanhar": {
+            "Direito": 6.0,
+            "Esquerdo": 25.0
+          }
+        },
+        "Protocolo_Resistencia": "Em pé, joelho estendido, apoio leve dos dedos, cadência de 30 repetições/min, interromper quando perder amplitude ou por dor; direito limitado por dor 4/10.",
+        "Equilibrio": {
+          "Apoio unipodal": {
+            "Direito": 12.0,
+            "Esquerdo": 30.0
+          },
+          "Alcance anterior": {
+            "Direito": 42.0,
+            "Esquerdo": 62.0
+          },
+          "Alcance posteromedial": {
+            "Direito": 65.0,
+            "Esquerdo": 90.0
+          },
+          "Alcance posterolateral": {
+            "Direito": 60.0,
+            "Esquerdo": 88.0
+          }
+        },
+        "Protocolo_Equilibrio": "Apoio unipodal: olhos abertos, solo firme, máximo 30 s. Alcances em 3 direções: melhor de 3 tentativas válidas após familiarização, cm absolutos, sem escore normalizado pelo comprimento do membro.",
+        "Saltos": {},
+        "Notas_Funcionais": "Descida de escada com corrimão e menor controle excêntrico. Saltos e corrida não liberados na avaliação inicial; ausência de medida é intencional.",
+        "Sono": "Acordou com dor",
+        "Exames": "Radiografia fictícia de 30/10/2026 (AP, perfil e mortise): sem fratura ou desalinhamento descrito. Sem US/RM neste roteiro. Ottawa não reaplicada após investigação inicial; não representa regra negativa calculada.",
+        "Questionarios": {
+          "FAAM — atividades diárias (%)": {
+            "Valor": 55.0,
+            "Versao": "FAAM-Brasil — valor sintético, sem aplicação real",
+            "Origem": "Total fictício para testar exibição"
+          },
+          "FAAM — esporte (%)": {
+            "Valor": 20.0,
+            "Versao": "FAAM-Brasil — valor sintético, sem aplicação real",
+            "Origem": "Total fictício para testar exibição"
+          },
+          "LEFS original (0–80)": {
+            "Valor": 38.0,
+            "Versao": "LEFS — total simulado; não houve aplicação dos itens",
+            "Origem": "Total fictício para testar exibição"
+          }
+        },
+        "Conduta": "Roteiro fictício: educação sobre evolução, ajuste de exposição à carga, exercícios de mobilidade tolerada, força e equilíbrio conforme exame. Sem recomendação terapêutica para paciente real.",
+        "Sintomas": "Dor lateral mecânica ao apoio, inversão e descida de escada; melhora em repouso. Sem parestesia. Esquerdo sem dor.",
+        "Notas_ADM": "Lunge: calcanhar apoiado, joelho na direção do 2º dedo, distância hálux-parede em cm. Dor lateral limita dorsiflexão; sem forçar inversão.",
+        "Notas_Forca": "Dor lateral 3/10 na eversão; força reduzida pode refletir dor e inibição. Referência contralateral sem sintomas no caso fictício.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid"
+      }
+    },
+    {
+      "collection": "Tornozelo_Avaliacoes",
+      "id": "demo-lucas-entorse-direita-2026-av-02",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Data": "2026-11-14",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Arquivado": false,
+        "QP": "Dor e insegurança ao descer escadas e caminhar em terreno irregular; deseja voltar ao futebol recreativo.",
+        "HMA": "CENÁRIO INTEIRAMENTE FICTÍCIO. Homem de 32 anos, professor, futebol recreativo 2 vezes/semana. Em 29/10/2026 sofreu inversão do tornozelo direito ao aterrissar após disputa de bola. Edema lateral e dificuldade inicial de apoio. Avaliado em serviço médico fictício, sem fratura na radiografia. Evolução criada para testar o GENUA, não constitui protocolo terapêutico.",
+        "Diagnostico": "Entorse lateral direita grau II, envolvendo predominantemente o ligamento talofibular anterior — hipótese clínica do cenário fictício.",
+        "Cirurgia": "Não operado. Uso inicial de tornozeleira funcional. Sem material de síntese ou imobilização gessada.",
+        "Antecedentes": "Entorse direita há 2 anos, com recuperação sem cirurgia. Sem falseios prévios recentes, comorbidades, medicação contínua ou sintomas no tornozelo esquerdo, no cenário simulado.",
+        "Objetivo": "Descer 20 degraus sem corrimão, caminhar 30 minutos e retornar ao futebol com segurança.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "2026-11-14 — reavaliação simulada: carga total e testes em carga autorizados. Sem impacto nesta etapa."
+        },
+        "Dor": 2.0,
+        "Dor_24h": 4.0,
+        "Percepcao_Funcao": 62.0,
+        "Meta_Pct": 50.0,
+        "GROC": 3,
+        "PASS": "Não",
+        "Confianca": 6.0,
+        "Mapa_Dor": {
+          "Direito": [
+            "Maléolo lateral"
+          ],
+          "Esquerdo": []
+        },
+        "Bandeiras": [
+          "Medo de movimento / baixa confiança"
+        ],
+        "Triagem": "Cenário fictício: perfusão, temperatura e sensibilidade preservadas bilateralmente; pele íntegra; sem sinais sistêmicos ou suspeita de trombose. Medo de recidiva discutido. Sem bandeira vermelha identificada nesta avaliação simulada.",
+        "Inspecao": "Marcha sem claudicação; edema lateral discreto após esforço.",
+        "Trofismo": "Panturrilha direita com discreta assimetria residual de volume e resistência.",
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 53.5,
+            "Esquerdo": 52.0
+          }
+        },
+        "Perimetria": {
+          "Panturrilha": {
+            "Direito": 35.5,
+            "Esquerdo": 36.5
+          }
+        },
+        "Protocolo_Perimetria": "Panturrilha a 10 cm abaixo da tuberosidade tibial, decúbito dorsal, fita sem compressão. Edema pelo mesmo percurso de figura de oito, mesmo avaliador fictício.",
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 12.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 40.0,
+            "Esquerdo": 50.0
+          },
+          "Inversão": {
+            "Direito": 26.0,
+            "Esquerdo": 35.0
+          },
+          "Eversão": {
+            "Direito": 12.0,
+            "Esquerdo": 15.0
+          }
+        },
+        "Protocolo_ADM": "Goniômetro, ADM ativa; dorsiflexão com joelho flexionado a 90°, demais movimentos sentado. Mesmo posicionamento bilateral e em todas as aferições.",
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 6.5,
+            "Esquerdo": 11.0
+          }
+        },
+        "Dinamometria": {
+          "Dorsiflexão": {
+            "Direito": 20.0,
+            "Esquerdo": 25.0
+          },
+          "Flexão plantar": {
+            "Direito": 34.0,
+            "Esquerdo": 40.0
+          },
+          "Inversão": {
+            "Direito": 16.0,
+            "Esquerdo": 20.0
+          },
+          "Eversão": {
+            "Direito": 15.0,
+            "Esquerdo": 20.0
+          }
+        },
+        "Dinamometria_Unidade": "kgf",
+        "Protocolo_Dinamometria": "Dinamômetro manual estabilizado por cinta; sentado, tornozelo neutro. Melhor de 3 tentativas isométricas de 5 s, descanso de 30 s, mesma alavanca por movimento e lado. Força externa em kgf, sem conversão em torque.",
+        "Forca_Manual": {
+          "Dorsiflexão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Flexão plantar": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Inversão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Eversão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          }
+        },
+        "Testes_Especiais": {
+          "Gaveta anterior": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Discreta laxidade residual com fim de curso; não equivale a impedimento ou liberação esportiva isoladamente."
+          },
+          "Gaveta anterolateral reversa": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Discreta laxidade comparativa, sem defesa importante; interpretar com história e função."
+          },
+          "Inclinação talar": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem assimetria relevante no exame simulado."
+          },
+          "Squeeze test — sindesmose": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Rotação externa — sindesmose": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Thompson": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Palpação ligamentar / óssea": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sensibilidade lateral discreta."
+          }
+        },
+        "Triagem_Ottawa": "Não aplicável",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 12.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto ainda não autorizado no roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto ainda não autorizado no roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto ainda não autorizado no roteiro."
+          }
+        },
+        "Resistencia": {
+          "Elevação unipodal do calcanhar": {
+            "Direito": 14.0,
+            "Esquerdo": 25.0
+          }
+        },
+        "Protocolo_Resistencia": "Mesmo protocolo inicial; interrompido por perda da amplitude, sem apoio adicional.",
+        "Equilibrio": {
+          "Apoio unipodal": {
+            "Direito": 25.0,
+            "Esquerdo": 30.0
+          },
+          "Alcance anterior": {
+            "Direito": 54.0,
+            "Esquerdo": 62.0
+          },
+          "Alcance posteromedial": {
+            "Direito": 80.0,
+            "Esquerdo": 90.0
+          },
+          "Alcance posterolateral": {
+            "Direito": 77.0,
+            "Esquerdo": 88.0
+          }
+        },
+        "Protocolo_Equilibrio": "Apoio unipodal: olhos abertos, solo firme, máximo 30 s. Alcances em 3 direções: melhor de 3 tentativas válidas após familiarização, cm absolutos, sem escore normalizado pelo comprimento do membro.",
+        "Saltos": {},
+        "Notas_Funcionais": "Melhor controle de degraus; ainda sem testes de impacto.",
+        "Sono": "Sem interrupções por dor",
+        "Exames": "Radiografia fictícia de 30/10/2026 (AP, perfil e mortise): sem fratura ou desalinhamento descrito. Sem US/RM neste roteiro. Ottawa não reaplicada após investigação inicial; não representa regra negativa calculada.",
+        "Questionarios": {
+          "FAAM — atividades diárias (%)": {
+            "Valor": 75.0,
+            "Versao": "FAAM-Brasil — valor sintético, sem aplicação real",
+            "Origem": "Total fictício para testar exibição"
+          },
+          "FAAM — esporte (%)": {
+            "Valor": 40.0,
+            "Versao": "FAAM-Brasil — valor sintético, sem aplicação real",
+            "Origem": "Total fictício para testar exibição"
+          },
+          "LEFS original (0–80)": {
+            "Valor": 54.0,
+            "Versao": "LEFS — total simulado; não houve aplicação dos itens",
+            "Origem": "Total fictício para testar exibição"
+          }
+        },
+        "Conduta": "Reavaliação fictícia: progressão de tarefas conforme tolerância e controle; manter acompanhamento. Não há alta ou liberação esportiva automática.",
+        "Sintomas": "Dor mecânica residual; sem sintomas no lado esquerdo, sem parestesia. Piora transitória após caminhar mais no fim de semana.",
+        "Notas_ADM": "Mesmo protocolo; menor compensação no lunge, sem elevação do calcanhar.",
+        "Notas_Forca": "Desconforto 1/10 durante eversão; protocolo mantido.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid"
+      }
+    },
+    {
+      "collection": "Tornozelo_Avaliacoes",
+      "id": "demo-lucas-entorse-direita-2026-av-03",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Data": "2026-11-24",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Arquivado": false,
+        "QP": "Dor e insegurança ao descer escadas e caminhar em terreno irregular; deseja voltar ao futebol recreativo.",
+        "HMA": "CENÁRIO INTEIRAMENTE FICTÍCIO. Homem de 32 anos, professor, futebol recreativo 2 vezes/semana. Em 29/10/2026 sofreu inversão do tornozelo direito ao aterrissar após disputa de bola. Edema lateral e dificuldade inicial de apoio. Avaliado em serviço médico fictício, sem fratura na radiografia. Evolução criada para testar o GENUA, não constitui protocolo terapêutico.",
+        "Diagnostico": "Entorse lateral direita grau II, envolvendo predominantemente o ligamento talofibular anterior — hipótese clínica do cenário fictício.",
+        "Cirurgia": "Não operado. Uso inicial de tornozeleira funcional. Sem material de síntese ou imobilização gessada.",
+        "Antecedentes": "Entorse direita há 2 anos, com recuperação sem cirurgia. Sem falseios prévios recentes, comorbidades, medicação contínua ou sintomas no tornozelo esquerdo, no cenário simulado.",
+        "Objetivo": "Descer 20 degraus sem corrimão, caminhar 30 minutos e retornar ao futebol com segurança.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": true,
+          "Orientacoes": "2026-11-24 — reavaliação simulada: carga total e testes em carga autorizados. Impacto leve em ambiente supervisionado autorizado no roteiro. Ainda sem liberação para partida de futebol."
+        },
+        "Dor": 1.0,
+        "Dor_24h": 2.0,
+        "Percepcao_Funcao": 83.0,
+        "Meta_Pct": 75.0,
+        "GROC": 5,
+        "PASS": "Sim",
+        "Confianca": 8.0,
+        "Mapa_Dor": {
+          "Direito": [
+            "Seio do tarso"
+          ],
+          "Esquerdo": []
+        },
+        "Bandeiras": [],
+        "Triagem": "Cenário fictício: perfusão, temperatura e sensibilidade preservadas bilateralmente; pele íntegra; sem sinais sistêmicos ou suspeita de trombose. Medo de recidiva discutido. Sem bandeira vermelha identificada nesta avaliação simulada.",
+        "Inspecao": "Marcha simétrica; discreto edema residual após atividade prolongada, sem equimose.",
+        "Trofismo": "Panturrilha direita com discreta assimetria residual de volume e resistência.",
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 52.5,
+            "Esquerdo": 52.0
+          }
+        },
+        "Perimetria": {
+          "Panturrilha": {
+            "Direito": 36.0,
+            "Esquerdo": 36.5
+          }
+        },
+        "Protocolo_Perimetria": "Panturrilha a 10 cm abaixo da tuberosidade tibial, decúbito dorsal, fita sem compressão. Edema pelo mesmo percurso de figura de oito, mesmo avaliador fictício.",
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 18.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 47.0,
+            "Esquerdo": 50.0
+          },
+          "Inversão": {
+            "Direito": 32.0,
+            "Esquerdo": 35.0
+          },
+          "Eversão": {
+            "Direito": 14.0,
+            "Esquerdo": 15.0
+          }
+        },
+        "Protocolo_ADM": "Goniômetro, ADM ativa; dorsiflexão com joelho flexionado a 90°, demais movimentos sentado. Mesmo posicionamento bilateral e em todas as aferições.",
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 9.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Dinamometria": {
+          "Dorsiflexão": {
+            "Direito": 23.0,
+            "Esquerdo": 25.0
+          },
+          "Flexão plantar": {
+            "Direito": 38.0,
+            "Esquerdo": 40.0
+          },
+          "Inversão": {
+            "Direito": 18.5,
+            "Esquerdo": 20.0
+          },
+          "Eversão": {
+            "Direito": 18.0,
+            "Esquerdo": 20.0
+          }
+        },
+        "Dinamometria_Unidade": "kgf",
+        "Protocolo_Dinamometria": "Dinamômetro manual estabilizado por cinta; sentado, tornozelo neutro. Melhor de 3 tentativas isométricas de 5 s, descanso de 30 s, mesma alavanca por movimento e lado. Força externa em kgf, sem conversão em torque.",
+        "Forca_Manual": {
+          "Dorsiflexão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Flexão plantar": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Inversão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          },
+          "Eversão": {
+            "Direito": 4.0,
+            "Esquerdo": 5.0
+          }
+        },
+        "Testes_Especiais": {
+          "Gaveta anterior": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Discreta laxidade residual com fim de curso; não equivale a impedimento ou liberação esportiva isoladamente."
+          },
+          "Gaveta anterolateral reversa": {
+            "Direito": "Positivo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Discreta laxidade comparativa, sem defesa importante; interpretar com história e função."
+          },
+          "Inclinação talar": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem assimetria relevante no exame simulado."
+          },
+          "Squeeze test — sindesmose": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Rotação externa — sindesmose": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Thompson": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem reprodução do sinal pesquisado no cenário fictício."
+          },
+          "Palpação ligamentar / óssea": {
+            "Direito": "Negativo",
+            "Esquerdo": "Negativo",
+            "Observacoes": "Sem dor focal no exame simulado."
+          }
+        },
+        "Triagem_Ottawa": "Não aplicável",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 12.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Correr": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 5.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          },
+          "Mudar de direção": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Teste padronizado do roteiro; apoio disponível na fase inicial, registrar mudança nas sessões."
+          }
+        },
+        "Resistencia": {
+          "Elevação unipodal do calcanhar": {
+            "Direito": 23.0,
+            "Esquerdo": 25.0
+          }
+        },
+        "Protocolo_Resistencia": "Mesmo protocolo inicial; interrompido por perda da amplitude, sem apoio adicional.",
+        "Equilibrio": {
+          "Apoio unipodal": {
+            "Direito": 30.0,
+            "Esquerdo": 30.0
+          },
+          "Alcance anterior": {
+            "Direito": 60.0,
+            "Esquerdo": 62.0
+          },
+          "Alcance posteromedial": {
+            "Direito": 87.0,
+            "Esquerdo": 90.0
+          },
+          "Alcance posterolateral": {
+            "Direito": 85.0,
+            "Esquerdo": 88.0
+          }
+        },
+        "Protocolo_Equilibrio": "Apoio unipodal: olhos abertos, solo firme, máximo 30 s. Alcances em 3 direções: melhor de 3 tentativas válidas após familiarização, cm absolutos, sem escore normalizado pelo comprimento do membro.",
+        "Saltos": {
+          "Side hop": {
+            "Direito": 13.5,
+            "Esquerdo": 11.5
+          },
+          "Figure-of-eight hop": {
+            "Direito": 15.0,
+            "Esquerdo": 13.0
+          }
+        },
+        "Notas_Funcionais": "Saltos após autorização fictícia, apreensão leve à direita; side hop: 10 ciclos sobre 30 cm; figure-of-eight: dois percursos entre cones a 5 m; tempo em segundos. Sem inferência de prontidão pelo tempo isolado.",
+        "Sono": "Sem interrupções por dor",
+        "Exames": "Radiografia fictícia de 30/10/2026 (AP, perfil e mortise): sem fratura ou desalinhamento descrito. Sem US/RM neste roteiro. Ottawa não reaplicada após investigação inicial; não representa regra negativa calculada.",
+        "Questionarios": {
+          "FAAM — atividades diárias (%)": {
+            "Valor": 93.0,
+            "Versao": "FAAM-Brasil — valor sintético, sem aplicação real",
+            "Origem": "Total fictício para testar exibição"
+          },
+          "FAAM — esporte (%)": {
+            "Valor": 72.0,
+            "Versao": "FAAM-Brasil — valor sintético, sem aplicação real",
+            "Origem": "Total fictício para testar exibição"
+          },
+          "LEFS original (0–80)": {
+            "Valor": 70.0,
+            "Versao": "LEFS — total simulado; não houve aplicação dos itens",
+            "Origem": "Total fictício para testar exibição"
+          }
+        },
+        "Conduta": "Reavaliação fictícia: progressão de tarefas conforme tolerância e controle; manter acompanhamento. Não há alta ou liberação esportiva automática.",
+        "Sintomas": "Dor mecânica residual; sem sintomas no lado esquerdo, sem parestesia. Sem dor em tarefas domésticas; desconforto leve com impacto.",
+        "Notas_ADM": "Mesmo protocolo; menor compensação no lunge, sem elevação do calcanhar.",
+        "Notas_Forca": "Sem dor durante os testes isométricos; persistem diferenças bilaterais.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid"
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s01",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-03",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-01",
+        "Dor": 5.0,
+        "Dor_24h": 7.0,
+        "Sono": "Acordou com dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga conforme tolerância",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "02/11/2026 — profissional fictício autoriza testes leves em carga conforme tolerância, com apoio quando necessário. Corrida, saltos e mudanças de direção ainda não liberados. A autorização faz parte do roteiro simulado, não é calculada pelo aplicativo."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 5.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 32.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 3.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 55.0,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 5.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 5.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 5.0,
+            "Capacidade": 6.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 12.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 43.0,
+        "Meta_Pct": 28.0,
+        "GROC": 0,
+        "PASS": "Não",
+        "Confianca": 3.0,
+        "Conduta": "Sessão fictícia 1/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s02",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-05",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-01",
+        "Dor": 4.0,
+        "Dor_24h": 6.0,
+        "Sono": "Acordou com dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga conforme tolerância",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "02/11/2026 — profissional fictício autoriza testes leves em carga conforme tolerância, com apoio quando necessário. Corrida, saltos e mudanças de direção ainda não liberados. A autorização faz parte do roteiro simulado, não é calculada pelo aplicativo."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 6.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 35.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 4.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 54.5,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 12.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 4.0,
+            "Capacidade": 8.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 14.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 48.0,
+        "Meta_Pct": 32.0,
+        "GROC": 1,
+        "PASS": "Não",
+        "Confianca": 3.0,
+        "Conduta": "Sessão fictícia 2/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s03",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-07",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-01",
+        "Dor": 3.0,
+        "Dor_24h": 5.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga conforme tolerância",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "02/11/2026 — profissional fictício autoriza testes leves em carga conforme tolerância, com apoio quando necessário. Corrida, saltos e mudanças de direção ainda não liberados. A autorização faz parte do roteiro simulado, não é calculada pelo aplicativo."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 8.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 37.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 4.5,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 54.0,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 14.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 16.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 53.0,
+        "Meta_Pct": 38.0,
+        "GROC": 2,
+        "PASS": "Não",
+        "Confianca": 4.0,
+        "Conduta": "Sessão fictícia 3/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s04",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-10",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-01",
+        "Dor": 3.0,
+        "Dor_24h": 5.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga conforme tolerância",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "02/11/2026 — profissional fictício autoriza testes leves em carga conforme tolerância, com apoio quando necessário. Corrida, saltos e mudanças de direção ainda não liberados. A autorização faz parte do roteiro simulado, não é calculada pelo aplicativo."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 10.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 39.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 5.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 53.8,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 16.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 12.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 18.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 58.0,
+        "Meta_Pct": 43.0,
+        "GROC": 2,
+        "PASS": "Não",
+        "Confianca": 4.0,
+        "Conduta": "Sessão fictícia 4/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s05",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-12",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-01",
+        "Dor": 2.0,
+        "Dor_24h": 4.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga conforme tolerância",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "02/11/2026 — profissional fictício autoriza testes leves em carga conforme tolerância, com apoio quando necessário. Corrida, saltos e mudanças de direção ainda não liberados. A autorização faz parte do roteiro simulado, não é calculada pelo aplicativo."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 12.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 40.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 6.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 53.5,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 18.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 14.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": null,
+        "Meta_Pct": 48.0,
+        "GROC": 3,
+        "PASS": "Não",
+        "Confianca": 5.0,
+        "Conduta": "Sessão fictícia 5/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase. Exceção de teste: função percebida não coletada nesta sessão; deve aparecer como lacuna, nunca zero.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s06",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-14",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-02",
+        "Dor": 3.0,
+        "Dor_24h": 5.0,
+        "Sono": "Acordou com dor",
+        "Resposta_24h": "Piora transitória após caminhada além do habitual; ajustada exposição no roteiro.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "2026-11-14 — reavaliação simulada: carga total e testes em carga autorizados. Sem impacto nesta etapa."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 11.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 39.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 5.5,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 54.0,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 3.0,
+            "Capacidade": 16.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 22.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 60.0,
+        "Meta_Pct": 46.0,
+        "GROC": 2,
+        "PASS": "Não",
+        "Confianca": 5.0,
+        "Conduta": "Sessão fictícia 6/12. Ajustada carga após piora transitória, reforçadas pausas e monitoramento da resposta. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s07",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-17",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-02",
+        "Dor": 2.0,
+        "Dor_24h": 4.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "2026-11-14 — reavaliação simulada: carga total e testes em carga autorizados. Sem impacto nesta etapa."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 13.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 42.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 7.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 53.3,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 22.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 18.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 24.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 68.0,
+        "Meta_Pct": 55.0,
+        "GROC": 3,
+        "PASS": "Não",
+        "Confianca": 6.0,
+        "Conduta": "Sessão fictícia 7/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s08",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-19",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-02",
+        "Dor": 2.0,
+        "Dor_24h": 4.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": false,
+          "Orientacoes": "2026-11-14 — reavaliação simulada: carga total e testes em carga autorizados. Sem impacto nesta etapa."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 14.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 43.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 7.5,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 53.0,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 24.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 20.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 26.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          },
+          "Mudar de direção": {
+            "Estado": "Não liberado",
+            "Condicoes": "Impacto não autorizado nesta etapa do roteiro."
+          }
+        },
+        "Percepcao_Funcao": 73.0,
+        "Meta_Pct": 62.0,
+        "GROC": 4,
+        "PASS": "Não",
+        "Confianca": 6.0,
+        "Conduta": "Sessão fictícia 8/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Sem exposição a impacto nesta fase.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s09",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-21",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-02",
+        "Dor": 1.0,
+        "Dor_24h": 2.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": true,
+          "Orientacoes": "21/11/2026 — liberação fictícia de exposição leve à corrida; saltos e mudanças de direção ainda não testados. Não significa liberação para futebol."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 15.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 45.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 8.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 52.8,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 26.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 22.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 28.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 5.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Corrida leve em superfície plana, exposição simulada; sem treino completo de futebol."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Não testado",
+            "Condicoes": "Não incluído na sessão de introdução da corrida."
+          },
+          "Mudar de direção": {
+            "Estado": "Não testado",
+            "Condicoes": "Não incluído na sessão de introdução da corrida."
+          }
+        },
+        "Percepcao_Funcao": 78.0,
+        "Meta_Pct": 68.0,
+        "GROC": 4,
+        "PASS": "Não",
+        "Confianca": 7.0,
+        "Conduta": "Sessão fictícia 9/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Exposição leve ao impacto já autorizada no roteiro; retorno pleno ao futebol ainda pendente.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s10",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-24",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-03",
+        "Dor": 1.0,
+        "Dor_24h": 2.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": true,
+          "Orientacoes": "2026-11-24 — reavaliação simulada: carga total e testes em carga autorizados. Impacto leve em ambiente supervisionado autorizado no roteiro. Ainda sem liberação para partida de futebol."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 17.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 47.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 9.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 52.5,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 28.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 24.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 30.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 5.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Corrida leve em superfície plana, exposição simulada; sem treino completo de futebol."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Mudar de direção": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          }
+        },
+        "Percepcao_Funcao": 83.0,
+        "Meta_Pct": 75.0,
+        "GROC": 5,
+        "PASS": "Sim",
+        "Confianca": 7.0,
+        "Conduta": "Sessão fictícia 10/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Exposição leve ao impacto já autorizada no roteiro; retorno pleno ao futebol ainda pendente.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s11",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-26",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-03",
+        "Dor": 0.0,
+        "Dor_24h": 1.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": true,
+          "Orientacoes": "2026-11-24 — reavaliação simulada: carga total e testes em carga autorizados. Impacto leve em ambiente supervisionado autorizado no roteiro. Ainda sem liberação para partida de futebol."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 18.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 48.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 9.5,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 52.3,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 30.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 25.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 30.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 5.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Corrida leve em superfície plana, exposição simulada; sem treino completo de futebol."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Mudar de direção": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          }
+        },
+        "Percepcao_Funcao": 86.0,
+        "Meta_Pct": 80.0,
+        "GROC": 5,
+        "PASS": "Sim",
+        "Confianca": 8.0,
+        "Conduta": "Sessão fictícia 11/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Exposição leve ao impacto já autorizada no roteiro; retorno pleno ao futebol ainda pendente.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    },
+    {
+      "collection": "Tornozelo_Sessoes",
+      "id": "demo-lucas-entorse-direita-2026-s12",
+      "data": {
+        "Paciente": "Lucas Andrade — FICTÍCIO (tornozelo)",
+        "Membro": "Tornozelo e pé",
+        "Episodio_ID": "demo-lucas-entorse-direita-2026",
+        "Lado": "Direito",
+        "Perfil": "Entorse lateral",
+        "Tratamento": "Entorse lateral direita — caso fictício de revisão",
+        "Data": "2026-11-28",
+        "Avaliacao_ID": "demo-lucas-entorse-direita-2026-av-03",
+        "Dor": 0.0,
+        "Dor_24h": 1.0,
+        "Sono": "Sem interrupções por dor",
+        "Resposta_24h": "Sem piora sustentada no dia seguinte; desconforto de esforço regrediu ao padrão habitual no cenário fictício.",
+        "Restricoes": {
+          "Carga": "Carga total",
+          "Testes_Carga": true,
+          "Impacto": true,
+          "Orientacoes": "2026-11-24 — reavaliação simulada: carga total e testes em carga autorizados. Impacto leve em ambiente supervisionado autorizado no roteiro. Ainda sem liberação para partida de futebol."
+        },
+        "ADM": {
+          "Dorsiflexão": {
+            "Direito": 18.0,
+            "Esquerdo": 20.0
+          },
+          "Flexão plantar": {
+            "Direito": 48.0,
+            "Esquerdo": 50.0
+          }
+        },
+        "Lunge": {
+          "Joelho à parede": {
+            "Direito": 10.0,
+            "Esquerdo": 11.0
+          }
+        },
+        "Edema": {
+          "Figura de oito": {
+            "Direito": 52.2,
+            "Esquerdo": 52.0
+          }
+        },
+        "Protocolo_Medidas": "Mesmo avaliador fictício e protocolos da avaliação inicial; goniometria ativa, joelho flexionado para dorsiflexão; lunge em cm e edema em figura de oito.",
+        "Gestos": {
+          "Caminhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 30.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Subir escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Descer escadas": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 20.0,
+            "Unidade": "Degraus",
+            "Condicoes": "Sem corrimão, degrau de 17 cm"
+          },
+          "Agachamento": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Elevação do calcanhar": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 25.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Apoio unipodal": {
+            "Estado": "Realizado",
+            "Dor": 0.0,
+            "Capacidade": 30.0,
+            "Unidade": "Segundos",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Correr": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 5.0,
+            "Unidade": "Minutos",
+            "Condicoes": "Corrida leve em superfície plana, exposição simulada; sem treino completo de futebol."
+          },
+          "Saltar / aterrissar": {
+            "Estado": "Realizado",
+            "Dor": 1.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          },
+          "Mudar de direção": {
+            "Estado": "Realizado",
+            "Dor": 2.0,
+            "Capacidade": 10.0,
+            "Unidade": "Repetições",
+            "Condicoes": "Solo firme, mesmo protocolo do roteiro; ritmo confortável."
+          }
+        },
+        "Percepcao_Funcao": 88.0,
+        "Meta_Pct": 85.0,
+        "GROC": 5,
+        "PASS": "Sim",
+        "Confianca": 8.0,
+        "Conduta": "Sessão fictícia 12/12. Acompanhamento de mobilidade, força e equilíbrio; treino das tarefas conforme restrições registradas. Exposição leve ao impacto já autorizada no roteiro; retorno pleno ao futebol ainda pendente.",
+        "Schema_Version": 1,
+        "Profissional_ID": "preview@example.invalid",
+        "Arquivado": false
+      }
+    }
+  ]
+}

@@ -21,7 +21,7 @@ try:
 except (ImportError, Exception):
     _HAS_IMAGE_COORDS = False
 
-from config import cabecalho, CORES_GENUA, titulo, secao, toast
+from config import ABAS_AVALIACAO, cabecalho, CORES_GENUA, titulo, secao, toast
 from firebase_client import conn, db, invalidar_cache
 
 
@@ -353,7 +353,7 @@ def _fragmento_autosave_avaliacao():
     qp_atual = str(payload.get("QP", "")).strip()
     paciente_atual = str(payload.get("Paciente", "")).strip()
     if not paciente_atual or not qp_atual:
-        st.caption("🟡 *Auto-save ativo (preencha a Queixa Principal na aba Anamnese para iniciar a gravação automática na nuvem).*")
+        st.caption("Preencha a queixa principal para iniciar o salvamento automático.")
         return
 
     serializado = json.dumps(payload, sort_keys=True, default=str)
@@ -372,7 +372,7 @@ def _fragmento_autosave_avaliacao():
 
     hora_salvo = st.session_state.get("_horario_ultimo_autosave")
     if hora_salvo:
-        st.caption(f"🟢 **Salvo automaticamente na nuvem às {hora_salvo}** *(verificação contínua a cada 5s)*")
+        st.caption(f"Salvo automaticamente às {hora_salvo}")
 
 
 # ============================================================
@@ -420,8 +420,10 @@ def render():
                 salvo = st.session_state.pop("_selecionar_avaliacao_salvo", None)
                 if salvo in registros:
                     st.session_state["seletor_avaliacao"] = salvo
+                elif st.session_state.pop("retomar_avaliacao", False):
+                    st.session_state["seletor_avaliacao"] = next(iter(registros))
                 escolha = st.selectbox(
-                    "🎯 Modo de Operação:",
+                    "Avaliação",
                     opcoes,
                     format_func=lambda item: rotulos.get(item, item),
                     key="seletor_avaliacao",
@@ -463,13 +465,13 @@ def render():
     if trocou_escolha_aval:
         reiniciar_widgets_ficha(
             st.session_state,
-            preservar=("seletor_avaliacao", "doc_id_avaliacao_versoes"),
+            preservar=("seletor_avaliacao", "doc_id_avaliacao_versoes", "anamnese_joelho"),
         )
 
     if escolha == "➕ Nova Avaliação":
         if trocou_escolha_aval:
             st.session_state.doc_id_avaliacao = None
-            st.session_state.dados_antigos = None
+            st.session_state.dados_antigos = st.session_state.pop("anamnese_joelho", None)
         st.session_state["_ultima_escolha_aval"] = "➕ Nova Avaliação"
     else:
         registro = registros[escolha]
@@ -520,9 +522,7 @@ def render():
     # ============================================================
     # NAVEGAÇÃO EM ABAS
     # ============================================================
-    t_anamnese, t_dor, t_flags, t_fisico, t_funcional, t_exames, t_quest = st.tabs([
-        "🗣️ Anamnese & Objetivo", "💥 Dor", "🚩 Bandeiras", "📐 Físico & Perimetria", "🏃 Funcional & Força", "🩻 Exames", "📋 Questionários"
-    ])
+    t_anamnese, t_dor, t_flags, t_fisico, t_funcional, t_exames, t_quest = st.tabs(ABAS_AVALIACAO)
 
     # ------------------------------------------------------------
     # ABA 1: ANAMNESE + OBJETIVO FUNCIONAL DO PACIENTE (SANE)
@@ -530,8 +530,8 @@ def render():
     with t_anamnese:
         with st.container(border=True, key="ficha_historia"):
             secao(
-                "🗣️ Histórico Clínico, Fenótipo e Lateralidade",
-                "Mapeamento do membro acometido, fenótipo clínico (para parametrizar Pós-Op vs Reabilitação Funcional), queixa principal e HMA."
+                "🗣️ Histórico clínico",
+                "Confira a queixa, o lado e a história deste atendimento."
             )
             c_qp, c_lado, c_data_av = st.columns([2.0, 1.1, 0.9])
             with c_qp:
@@ -578,6 +578,11 @@ def render():
                 placeholder="Descrição detalhada do mecanismo de lesão, data da cirurgia (se Pós-Op), início e evolução do quadro...",
                 height=100,
                 key=chave_widget(st.session_state, 'avaliacao:hma'),
+            )
+            diagnostico = st.text_input(
+                "Diagnóstico de encaminhamento",
+                value=dados.get("Diagnostico") or dados.get("Diagnostico_Clinico", ""),
+                key=chave_widget(st.session_state, 'avaliacao:diagnostico'),
             )
             sinais_sintomas = st.text_input(
                 "Sinais e Sintomas Associados",
@@ -1536,6 +1541,8 @@ def render():
         "Fenotipo_Clinico": fenotipo_clinico,
         "QP": qp,
         "HMA": check_vazio(hma),
+        "Diagnostico": diagnostico.strip(),
+        "Diagnostico_Clinico": diagnostico.strip(),
         "Sinais_Sintomas": check_vazio(sinais_sintomas),
         "Fatores_Alivio": check_vazio(fat_alivio),
         "Fatores_Piora": check_vazio(fat_piora),
@@ -1660,7 +1667,7 @@ def render():
     c_btn_save, c_btn_pdf = st.columns([1.4, 1.0], gap="medium")
 
     with c_btn_save:
-        texto_botao = "🔄 SALVAR / ATUALIZAR AGORA" if st.session_state.get("doc_id_avaliacao") else "💾 SALVAR AVALIAÇÃO INICIAL"
+        texto_botao = "Salvar avaliação"
         if st.button(texto_botao, width="stretch", type="primary"):
             if qp.strip() == "":
                 toast("A 'Queixa Principal (QP)' na aba Anamnese é obrigatória para salvar o prontuário.", "error")

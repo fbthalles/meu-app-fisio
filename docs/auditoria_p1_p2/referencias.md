@@ -1,5 +1,19 @@
 # Matriz científica e estado de verificação
 
+## Referência-base adicionada em 09/12/2026
+
+**Donald A. Neumann. Cinesiologia do Aparelho Musculoesquelético — Fundamentos para a Reabilitação.** Livro fornecido pelo responsável pelo GENUA e designado como referência-base de cinesiologia e biomecânica para o desenvolvimento do app.
+
+- Fonte: [PDF no Google Drive](https://drive.google.com/file/d/1tCYo0PjZ8mAmTNbwqHjCk1vwU62JX8mH/view?usp=drivesdk), na [pasta Genua](https://drive.google.com/drive/folders/1ZrvyHt8M_LQgHSnUefV0bXq7jV1cQsNF).
+- Arquivo: 83.840.952 bytes, 2.725 páginas digitais; MD5 `b74fdfb4a7823f8527f1f15591b99a51`. Tamanho e checksum da cópia no Drive conferidos com o original local. Arquivo não compartilhado segundo os metadados do Drive na verificação.
+- Estado da consulta: autoria e título conferidos nos metadados; edição, ano e paginação impressa ainda não confirmados. O livro não foi lido integralmente nesta inclusão.
+- Uso previsto: fundamentar revisões de movimento articular, ADM, ação muscular e interpretação biomecânica relacionadas à avaliação, ao painel e ao laudo.
+- Para cada alteração futura: consultar a seção relevante, registrar capítulo, página impressa e página digital quando diferentes, explicar a relação com a regra e testar o comportamento implementado.
+- Não usar a inclusão do livro como validação automática de limiares de LSI, MCID, SANE, GROC, progressão ou alta. Conferir as fontes específicas e o contexto clínico de cada regra.
+- Esta inclusão registra uma referência de desenvolvimento. Não incorpora o PDF ao código distribuído, não cria busca automática no livro e não altera o comportamento do app publicado.
+
+As notas abaixo preservam o estado histórico da auditoria anterior; suas limitações não descrevem o upload desta referência.
+
 ## Limitação material desta etapa
 
 **Nenhuma publicação externa foi verificada integralmente nesta execução.**

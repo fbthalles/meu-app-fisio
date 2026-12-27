@@ -2,3 +2,5 @@
 .streamlit/secrets.toml
 .emulator/
 .venv/
+.local/
+__pycache__/

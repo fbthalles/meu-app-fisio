@@ -2,12 +2,11 @@
 GENUA | Inteligência Clínica
 Entrypoint: orquestra roteamento e Top Navigation Bar estilo Apple (Sem Sidebar).
 """
-from services.patient_context import limpar_contexto_paciente
+from services.patient_context import limpar_contexto_paciente, preparar_contexto_paciente
 import streamlit as st
 
 # 1) Configuração visual (set_page_config DEVE ser o 1º comando Streamlit)
-from config import aplicar_tema
-from html import escape
+from config import aplicar_tema, ficha_paciente, MODULOS
 from streamlit.errors import StreamlitSecretNotFoundError
 import socket
 
@@ -52,117 +51,58 @@ elif st.session_state.pagina == 'dados_paciente':
     ui_dados_paciente.render()
 
 elif st.session_state.pagina == 'painel_clinico':
-    from firebase_client import conn
-    import modulo_avaliacao
-    import modulo_checkin
-    import modulo_painel
+    from services.regions import destino
+    import importlib
 
     # Guard-rail: se cair em painel_clinico sem paciente definido, redireciona com segurança
     if not st.session_state.get('paciente'):
         st.session_state.pagina = 'dados_paciente'
         st.rerun()
 
+    # Prepare before mounting navigation widgets: region/patient changes must
+    # not erase widgets that have already been rendered in this run.
+    preparar_contexto_paciente(st.session_state)
     paciente_alvo = st.session_state.get('paciente_alvo', False)
-    opcoes_modulos = ["Avaliação Inicial 🔎", "Check-in Diário 📝", "Painel Analítico 📊"]
+    if st.session_state.get('modulo_ativo') not in MODULOS:
+        st.session_state.modulo_ativo = next(iter(MODULOS))
+    menu = 'Painel Analítico 📊' if paciente_alvo else st.session_state.modulo_ativo
+    modulo_nome, funcao = destino(st.session_state.get('membro_ativo'), menu)
+    modulo = importlib.import_module(modulo_nome)
 
-    # Inicializa o módulo ativo na sessão
-    if "modulo_ativo" not in st.session_state or st.session_state.modulo_ativo not in opcoes_modulos:
-        st.session_state.modulo_ativo = opcoes_modulos[0]
+    def voltar():
+        nome = st.session_state.paciente
+        _limpar_estado_paciente_ativo()
+        st.session_state.update(pagina='dados_paciente', paciente=None, abrir_cadastro=nome)
 
-    # Top Navigation Bar Unificada (Estilo iPadOS / macOS Sonoma)
+    def navegar(aba):
+        st.session_state.modulo_ativo = aba
+        if aba == 'Avaliação Inicial 🔎' and st.session_state.get('membro_ativo') == 'Joelho':
+            st.session_state['retomar_avaliacao'] = True
+        if aba == 'Check-in Diário 📝' and st.session_state.get('tornozelo_episodio'):
+            st.session_state['novo_checkin_episodio'] = st.session_state.tornozelo_episodio
+
+    # A região vem do tratamento confirmado. Trocas passam pela lista de tratamentos.
+    contexto = {}
     if not paciente_alvo:
-        with st.container(key="navegacao_prontuario", border=True):
-            c_info, c_acoes = st.columns([2.4, 1.3], vertical_alignment="center")
-
-            with c_info:
-                nome = str(st.session_state.paciente)
-                partes = nome.split()
-                iniciais = (partes[0][0] if partes else "") + (partes[-1][0] if len(partes) > 1 else "")
-                membro = str(st.session_state.get("membro_ativo", "Joelho"))
-                st.html(f'<div class="genua-paciente"><span class="genua-avatar" aria-hidden="true">{escape(iniciais.upper())}</span>'
-                        f'<div><strong>{escape(nome)}</strong><small>Prontuário · {escape(membro)}</small></div></div>')
-
-            with c_acoes:
-                b1, b2 = st.columns([1.15, 1])
-                with b1:
-                    if st.button("Pacientes", icon=":material/arrow_back:", type="secondary", width="stretch", help="Voltar para a lista de pacientes"):
-                        _limpar_estado_paciente_ativo()
-                        st.session_state.pagina = 'dados_paciente'
-                        st.session_state.paciente = None
-                        st.rerun()
-                with b2:
-                    # Popover flutuante estilo iOS para trocar de paciente sem precisar de Sidebar
-                    with st.popover("Trocar", icon=":material/swap_horiz:", help="Trocar rapidamente de paciente ativo"):
-                        st.caption("SELECIONAR OUTRO PRONTUÁRIO")
-                        try:
-                            df_cad = conn.read("Cadastro")
-                            if not df_cad.empty and "Nome" in df_cad.columns:
-                                todos_pacientes = sorted(
-                                    list(set(df_cad["Nome"].dropna().astype(str).str.strip().tolist()))
-                                )
-                                todos_pacientes = [p for p in todos_pacientes if p]
-                            else:
-                                todos_pacientes = []
-
-                            if todos_pacientes:
-                                idx_atual = (
-                                    todos_pacientes.index(st.session_state.paciente)
-                                    if st.session_state.get('paciente') in todos_pacientes
-                                    else 0
-                                )
-                                paciente_selecionado = st.selectbox(
-                                    "Paciente:",
-                                    todos_pacientes,
-                                    index=idx_atual,
-                                    label_visibility="collapsed",
-                                    key="selectbox_troca_rapida_topo"
-                                )
-                                if st.button("Abrir Prontuário", width="stretch", type="primary", key="btn_abrir_troca_rapida"):
-                                    if paciente_selecionado != st.session_state.get("paciente"):
-                                        _limpar_estado_paciente_ativo()
-                                        st.session_state.paciente = paciente_selecionado
-                                        st.session_state.membro_ativo = "Joelho"
-                                    st.session_state.pagina = 'painel_clinico'
-                                    st.rerun()
-                            else:
-                                st.caption("Nenhum paciente encontrado.")
-                        except Exception:
-                            st.caption("Erro ao carregar pacientes.")
-
-            if hasattr(st, "segmented_control"):
-                escolha_topo = st.segmented_control(
-                    "Módulo",
-                    opcoes_modulos,
-                    format_func=lambda opcao: opcao.rsplit(" ", 1)[0],
-                    default=st.session_state.modulo_ativo,
-                    label_visibility="collapsed",
-                    key="nav_topo_segmented"
-                )
-                if escolha_topo and escolha_topo != st.session_state.modulo_ativo:
-                    st.session_state.modulo_ativo = escolha_topo
-                    st.rerun()
-            else:
-                escolha_radio = st.radio(
-                    "Módulo",
-                    opcoes_modulos,
-                    format_func=lambda opcao: opcao.rsplit(" ", 1)[0],
-                    index=opcoes_modulos.index(st.session_state.modulo_ativo),
-                    horizontal=True,
-                    label_visibility="collapsed"
-                )
-                if escolha_radio != st.session_state.modulo_ativo:
-                    st.session_state.modulo_ativo = escolha_radio
-                    st.rerun()
-
-    menu = st.session_state.modulo_ativo if not paciente_alvo else "Painel Analítico 📊"
-
-    # Despacha módulo conforme menu selecionado
-    if menu == "Avaliação Inicial 🔎":
-        modulo_avaliacao.render()
-    elif menu == "Check-in Diário 📝":
-        modulo_checkin.render()
-    elif menu == "Painel Analítico 📊":
-        modulo_painel.render()
+        barra = st.container(key='navegacao_prontuario', border=True)
+        identidade = barra.container()
+        with barra.container(key='menu_clinico'):
+            for coluna, (aba, nome) in zip(st.columns(3), MODULOS.items()):
+                coluna.button(nome, key='modulo_' + aba, on_click=navegar, args=(aba,),
+                              type='primary' if menu == aba else 'secondary', width='stretch',
+                              disabled=menu == aba)
+        with identidade:
+            perfil, sair = st.columns([4, 1.3], vertical_alignment='center')
+            sair.button('Pacientes', icon=':material/arrow_back:', on_click=voltar, width='stretch')
+    detalhe = '🦵 Joelho'
+    if hasattr(modulo, 'tratamento_ativo'):
+        episodio = modulo.tratamento_ativo()
+        contexto['episodio'] = episodio
+        detalhe = f"🦶 Tornozelo e pé · {episodio['Lado']} · {episodio['Perfil']}"
+    if not paciente_alvo:
+        with perfil:
+            ficha_paciente(st.session_state.paciente, detalhe)
+    getattr(modulo, funcao)(**contexto)
 
 # ============================================================
 # Fail-safe: proteção global contra tela branca

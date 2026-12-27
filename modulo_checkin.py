@@ -308,7 +308,7 @@ def render():
     # ============================================================
     with st.container(border=True, key="ficha_sinais"):
         secao(
-            "Sinais clínicos e mobilidade",
+            "📐 Sinais clínicos e mobilidade",
             "Ajuste a intensidade álgica (EVA), amplitude articular e marcadores de recuperação."
         )
 
@@ -500,7 +500,7 @@ def render():
     # ============================================================
     with st.container(border=True, key="ficha_gestos"):
         secao(
-            "Relacional funcional",
+            "🏃 Relacional funcional",
             "Defina o que entra no check-in de hoje (opcional para Pós-Op) e deslize a barra de dor (0 a 10) para cada movimento realizado."
         )
 
@@ -577,7 +577,7 @@ def render():
     # ============================================================
     with st.container(border=True, key="ficha_percepcao"):
         secao(
-            "Percepção de evolução e meta funcional",
+            "🎯 Percepção de evolução e meta funcional",
             "Métricas centradas no paciente: GROC (-7 a +7 | Kamper et al., JOSPT 2009), PASS (Tubach et al., 2005) e SANE (0% a 100% | Shelbourne et al., 2009)."
         )
 
@@ -714,7 +714,7 @@ def render():
 
     st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 
-    texto_botao = "🔄 ATUALIZAR SESSÃO" if st.session_state.get("doc_id_checkin") else "💾 REGISTRAR SESSÃO DIÁRIA"
+    texto_botao = "Salvar sessão"
 
     if st.button(texto_botao, width="stretch", type="primary"):
         if not payload_do_paciente_ativo(dados_sessao, st.session_state):

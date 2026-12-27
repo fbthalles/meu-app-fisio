@@ -28,7 +28,10 @@ def aplicar_tema():
 
 
 def cabecalho(nome, descricao):
-    st.html(f'<header class="genua-cabecalho"><h1>{escape(nome)}</h1><p>{escape(descricao)}</p></header>')
+    if st.session_state.get("pagina") == "painel_clinico":
+        st.html(f'<div class="genua-modulo"><h1>{escape(nome)}</h1><p>{escape(descricao)}</p></div>')
+    else:
+        st.html(f'<div class="genua-cabecalho"><h1>{escape(nome)}</h1><p>{escape(descricao)}</p></div>')
 
 
 def titulo(texto):
@@ -63,3 +66,51 @@ def aplicar_tema_matplotlib(plt):
         "xtick.color": CORES_GENUA["texto_suave"],
         "ytick.color": CORES_GENUA["texto_suave"],
     })
+
+
+ABAS_AVALIACAO = [
+    '🗣️ Anamnese e objetivo', '💥 Dor', '🚩 Bandeiras', '📐 Exame físico',
+    '🏃 Funcional e força', '🩻 Exames', '📋 Questionários',
+]
+ABAS_PAINEL = ['📈 Dor e evolução', '📐 Mobilidade e força', '🧠 Análise clínica']
+MODULOS = {
+    'Avaliação Inicial 🔎': '🔎 Avaliação',
+    'Check-in Diário 📝': '📝 Check-in',
+    'Painel Analítico 📊': '📊 Painel',
+}
+
+
+def ficha_paciente(nome, detalhe):
+    partes = [p for p in nome.split(' — ')[0].split() if p[0].isalpha()]
+    iniciais = ''.join(p[0] for p in (partes[:1] + (partes[-1:] if len(partes) > 1 else [])))
+    st.html(f'<div class="genua-paciente"><span class="genua-avatar" aria-hidden="true">{escape(iniciais.upper())}</span>'
+            f'<div><strong>{escape(nome)}</strong><small>{escape(str(detalhe))}</small></div></div>')
+
+
+def indicadores():
+    with st.container(key='indicadores_sessao'):
+        return st.columns(6)
+
+
+def cabecalho_laudo():
+    secao('📄 Laudo de evolução', 'Revise a conclusão e gere o laudo até a sessão selecionada. Você pode imprimir ou salvar em PDF.')
+
+
+def objetivo_paciente(objetivo, tolerancia, meta, groc, nome_meta='Proximidade da meta'):
+    """Mesmo resumo nas duas fichas, com as escalas declaradas por cada região."""
+    with st.container(border=True, key='ficha_progresso'):
+        secao('🎯 Objetivo do paciente', str(objetivo or 'Objetivo não informado'))
+        gestos, percepcao = st.columns(2, gap='large')
+        with gestos:
+            if tolerancia is not None:
+                st.progress(min(1., max(0., tolerancia / 100)),
+                            text=f'Tolerância nos gestos · {tolerancia:.1f}'.rstrip('0').rstrip('.') + '%')
+            else:
+                st.caption('Tolerância sem medida nesta sessão.')
+            st.caption('A tolerância reflete a dor nos movimentos avaliados. Testes ausentes ficam fora da média.')
+        with percepcao:
+            if meta is not None:
+                st.progress(min(1., max(0., meta / 100)), text=f'{nome_meta} · {meta:g}%')
+            else:
+                st.caption(f'{nome_meta} sem registro nesta sessão.')
+            st.caption(f'Mudança desde o início (GROC) · {groc:+g} de −7 a +7' if groc is not None else 'GROC não informado.')

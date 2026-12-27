@@ -3,7 +3,7 @@ from services.medidas import grau_derrame, lados_dinamometria, lsi_dinamometria,
 import streamlit as st
 import pandas as pd
 import numpy as np
-from config import cabecalho, CORES_GENUA, titulo, secao, toast, aplicar_tema_matplotlib
+from config import ABAS_PAINEL, objetivo_paciente, indicadores, cabecalho_laudo, cabecalho, CORES_GENUA, titulo, secao, toast, aplicar_tema_matplotlib
 from firebase_client import conn
 from ia_clinica import analisar_paciente, renderizar_insights, normalizar_diagnostico, _sane_valido, _groc_valido
 
@@ -140,7 +140,7 @@ def render():
         if not df_cad.empty and "Nome" in df_cad.columns:
             filtro_cad = df_cad[df_cad['Nome'].astype(str).str.strip() == p_sel]
             if not filtro_cad.empty:
-                registro_p = filtro_cad.iloc[-1]
+                registro_p = filtro_cad.iloc[-1].dropna()
                 idade_p = int(float(registro_p.get('Idade', 0))) if pd.notna(registro_p.get('Idade')) else "—"
                 dx_clinico_base = registro_p.get('Diagnostico_Clinico') or registro_p.get('Historia') or 'Não especificado'
                 ocupacao_p = registro_p.get('Ocupacao') or 'Não informada'
@@ -179,7 +179,7 @@ def render():
         with c_seletor:
             opcoes_sessoes = df_p['Sessão_Num'].tolist()
             sessao_escolhida = st.selectbox(
-                "📅 Sessão em Análise:",
+                "Sessão em análise",
                 options=opcoes_sessoes[::-1],
                 index=0
             )
@@ -197,7 +197,7 @@ def render():
             if not df_p.empty:
                 df_av = df_av[df_av["_dt"] <= df_p.iloc[-1]["Data_dt"]] if "_dt" in df_av else df_av.iloc[:0]
             if not df_av.empty:
-                av_p = df_av.iloc[-1].to_dict()
+                av_p = df_av.iloc[-1].dropna().to_dict()
                 tem_av = True
     except Exception:
         tem_av = False
@@ -209,6 +209,9 @@ def render():
     av_objetivo = av_p.get('Objetivo_Paciente', 'Retorno à função sem dor') if tem_av else 'Retorno à função sem dor'
     av_fenotipo_salvo = av_p.get('Fenotipo_Clinico', '') if tem_av else ''
 
+    diagnostico_atual = av_p.get("Diagnostico") or av_p.get("Diagnostico_Clinico")
+    if isinstance(diagnostico_atual, str) and diagnostico_atual.strip():
+        dx_clinico_base = diagnostico_atual.strip()
     texto_fenotipo_busca = dx_clinico_base if dx_clinico_base != "Não especificado" else f"{av_fenotipo_salvo} {av_hma} {av_qp}"
     fen_info = normalizar_diagnostico(texto_fenotipo_busca)
     label_fenotipo_exib = av_fenotipo_salvo if av_fenotipo_salvo else fen_info['label']
@@ -272,37 +275,10 @@ def render():
     proms_detectados = _detectar_proms_preenchidos(av_p, fen_info.get("prom_principal", "KOOS"))
 
     # ============================================================
-    # 1. HEADER EXECUTIVO DO PACIENTE (Sem PSFS, Com SANE + Fenótipo)
-    # ============================================================
-    sane_base_rotulo = f"{sane_base_av:.0f}%" if pd.notna(sane_base_av) else "não informado"
-    with st.container(border=True, key="ficha_resumo"):
-        st.markdown(f"""
-            <div style='display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;'>
-                <div>
-                    <span style='font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
-                                 letter-spacing: 0.06em; color: {CORES_GENUA['secundaria']};'>
-                        Cockpit Analítico PBE · Fenótipo: {label_fenotipo_exib}
-                    </span>
-                    <h2 style='margin: 2px 0 6px 0; color: {CORES_GENUA['texto_escuro']};'>
-                        👤 {p_sel}
-                    </h2>
-                    <p style='margin: 0; color: {CORES_GENUA['texto_suave']}; font-size: 0.92rem;'>
-                        <b>Dx / HMA:</b> {dx_clinico_base if dx_clinico_base != 'Não especificado' else av_hma[:90]} &nbsp;|&nbsp;
-                        <b>Objetivo Funcional (SANE Base {sane_base_rotulo}):</b> {av_objetivo}
-                    </p>
-                </div>
-                <div style='display: flex; gap: 8px; align-items: center; flex-wrap: wrap;'>
-                    <span style='background: rgba(46, 139, 154, 0.12); color: {CORES_GENUA['secundaria']};
-                                 padding: 6px 14px; border-radius: 980px; font-weight: 700; font-size: 0.84rem;'>
-                        🦵 Lado: {av_lado}
-                    </span>
-                    <span style='background: rgba(16, 62, 85, 0.08); color: {CORES_GENUA['primaria']};
-                                 padding: 6px 14px; border-radius: 980px; font-weight: 700; font-size: 0.84rem;'>
-                        🏃 {ocupacao_p} · {idade_p} anos
-                    </span>
-                </div>
-            </div>
-        """, unsafe_allow_html=True)
+    if not df_p.empty:
+        data_exibida = df_p.iloc[-1]["Data_dt"]
+        data_label = data_exibida.strftime("%d/%m/%Y") if pd.notna(data_exibida) else "data não informada"
+        st.caption(f"Sessão de {data_label} · Joelho · {av_lado} · Força e testes da avaliação de {av_data}")
 
     tem_red_flag = red_flags_str.lower() not in ["nenhuma", "nenhum", "não", "nao", "", "none"]
     tem_yellow_flag = yellow_flags_str.lower() not in ["nenhuma", "nenhum", "não", "nao", "", "none", "['nenhum']"]
@@ -315,7 +291,7 @@ def render():
     # 2. EXPANDER DE AVALIAÇÃO FÍSICA BASELINE + DOWNLOAD DO PDF DA AVALIAÇÃO
     # ============================================================
     if tem_av:
-        with st.expander(f"📋 Ficha Completa da Avaliação Inicial (Marco Zero: {av_data}) + PDF da Avaliação", expanded=False):
+        with st.expander(f"📋 Avaliação de referência · {av_data} · PDF", expanded=False):
             t_resumo, t_fisico, t_funcional, t_proms = st.tabs([
                 "🗣️ Anamnese & Objetivo", "📐 Exame Físico & Perimetria", "💪 Força (LSI / I:Q) & Controle", "📊 PROMs & PDF"
             ])
@@ -324,6 +300,8 @@ def render():
                 c_r1, c_r2 = st.columns(2)
                 with c_r1:
                     st.markdown("**Histórico Clínico e Comportamento da Dor:**")
+                    st.write(f"{p_sel} · {ocupacao_p} · {idade_p} anos")
+                    st.write(f"Diagnóstico de encaminhamento · {dx_clinico_base}")
                     st.markdown(f"- **Queixa Principal (QP):** {av_qp}")
                     st.markdown(f"- **Fenótipo Clínico:** {label_fenotipo_exib}")
                     st.markdown(f"- **HMA:** {av_hma}")
@@ -467,7 +445,6 @@ def render():
 
     sane_sessao = ultima.get('SANE_Pct_Num')
     sane_sessao = _sane_valido(sane_sessao, np.nan)
-    dist_meta_sessao = max(0.0, 100.0 - sane_sessao)
     ganho_sane_sessao = sane_sessao - sane_base_av
 
     groc_sessao_val = ultima.get('GROC_Score')
@@ -507,11 +484,11 @@ def render():
         fenotipo_sessao = "🔵 Acompanhamento dos sinais registrados"
         diretriz = "Comparar os sinais com as sessões anteriores e com o exame clínico antes de ajustar a conduta."
 
-    k1, k2, k3, k4, k5, k6 = st.columns(6)
+    k1, k2, k3, k4, k5, k6 = indicadores()
     k1.metric(
         "Dor Hoje (EVA)",
         f"{dor_atual:g}/10" if pd.notna(dor_atual) else "Não avaliada",
-        f"{delta_dor:+g} pts vs anterior" if pd.notna(delta_dor) else None,
+        f"{delta_dor:+g} pts vs anterior" if pd.notna(delta_dor) and delta_dor != 0 else None,
         delta_color="inverse"
     )
     k2.metric(
@@ -534,9 +511,9 @@ def render():
         delta_color="normal" if (usa_dinamometria and (lsi_quad_num or 0) >= 90) else "off"
     )
     k6.metric(
-        "Meta (SANE / GROC)",
+        "Objetivo (SANE)",
         f"{sane_sessao:.0f}%" if np.isfinite(sane_sessao) else "Não avaliado",
-        f"GROC: {groc_sessao_int:+d} (-7/+7)" if groc_sessao_int is not None else f"{ganho_sane_sessao:+.0f}% vs Base" if np.isfinite(ganho_sane_sessao) else None,
+        f"{ganho_sane_sessao:+.0f} p.p. vs início" if np.isfinite(ganho_sane_sessao) and ganho_sane_sessao != 0 else None,
         delta_color="normal" if pass_bool else "off"
     )
 
@@ -549,31 +526,13 @@ def render():
             cb3.metric("Extensão (Dir | Esq)", f"{ultima.get('Extensao_Dir', '-')} | {ultima.get('Extensao_Esq', '-')}")
             cb4.metric("Derrame (Dir | Esq)", f"{ultima.get('Inchaco_Dir', '-')} | {ultima.get('Inchaco_Esq', '-')}")
 
-    with st.container(border=True, key="ficha_progresso"):
-        c_prog1, c_prog2 = st.columns(2, gap="large")
-        with c_prog1:
-            if pd.notna(tol_atual):
-                st.markdown(f"**Tolerância nos gestos avaliados: {tol_atual:.0f}%**")
-                st.progress(tol_atual / 100)
-            st.caption("Cada gesto realizado pontua 10 menos a dor. Incapaz pontua zero. A média é apresentada em percentual.")
-        with c_prog2:
-            if np.isfinite(sane_sessao):
-                st.markdown(
-                    f"**🏆 Progresso rumo ao Objetivo do Paciente (SANE): {sane_sessao:.0f}%** "
-                    f"*(Faltam {dist_meta_sessao:.0f}% para a meta · GROC (-7 a +7): {f'{groc_sessao_int:+d}' if groc_sessao_int is not None else 'N/D'})*"
-                )
-                st.progress(min(max(sane_sessao / 100.0, 0.0), 1.0))
-            else:
-                st.caption("SANE não registrado na sessão.")
+    objetivo_paciente(av_objetivo, tol_atual if pd.notna(tol_atual) else None,
+                      sane_sessao if np.isfinite(sane_sessao) else None, groc_sessao_int, 'Objetivo (SANE)')
 
     # ============================================================
     # 4. NAVEGAÇÃO ANALÍTICA EM 3 ABAS
     # ============================================================
-    t1, t2, t_ic = st.tabs([
-        "📊 1. Carga, Dor & Reatividade (24h)",
-        "📐 2. Biomecânica, Simetria (LSI / I:Q) & Metas",
-        "🧠 3. Inteligência Clínica & Metas de Acompanhamento"
-    ])
+    t1, t2, t_ic = st.tabs(ABAS_PAINEL)
 
     # ABA 1: CARGA, DOR, FUNÇÃO E REATIVIDADE ARTICULAR
     with t1:
@@ -882,10 +841,7 @@ def render():
     # 5. CARD DE EXPORTAÇÃO DO LAUDO DE EVOLUÇÃO (CLEAN LIGHT GENUA)
     # ============================================================
     with st.container(border=True, key="ficha_laudo"):
-        secao(
-            "📄 Exportação de Laudo de Evolução Clínica (Clean Light GENUA)",
-            "Gera o relatório executivo longitudinal com as últimas 10 sessões, Velocímetro de ADM, Força por Dinamometria (kgf), as 6 Metas de Acompanhamento e Conclusões Editáveis."
-        )
+        cabecalho_laudo()
 
         opcoes_prom_laudo = ["KOOS", "IKDC", "LEFS", "VISA-P", "Lysholm", "WOMAC"]
 
@@ -906,15 +862,15 @@ def render():
             )
 
         conclusao_livre_fisio = st.text_area(
-            "✍️ Conclusão Final e Recomendações (Opcional — Também editável direto no Laudo)",
+            "Conclusão do fisioterapeuta",
             value="",
             placeholder="Digite aqui o parecer final e recomendações de conduta, ou edite diretamente nos boxes interativos do laudo abaixo antes de imprimir...",
             height=80,
-            key="input_conclusao_livre_laudo"
+            key=f"input_conclusao_livre_laudo:{sessao_escolhida}"
         )
 
-        if st.button("⚙️ GERAR LAUDO EXECUTIVO DE EVOLUÇÃO", width='stretch', type="primary"):
-            with st.spinner("🧠 Compilando laudo clínico Clean Light com 10 sessões, 6 metas de acompanhamento e conclusões editáveis..."):
+        if st.button("Gerar laudo", width='stretch', type="primary"):
+            with st.spinner("Preparando o laudo de evolução…"):
                 try:
                     import streamlit.components.v1 as components
                     from pdf_laudo import gerar_laudo_html
@@ -942,10 +898,11 @@ def render():
                     )
 
                     st.download_button(
-                        label="📥 BAIXAR LAUDO DE EVOLUÇÃO (HTML / PDF) — Abrir ou usar o botão 'Imprimir / PDF' abaixo",
+                        label="Baixar laudo (HTML para impressão em PDF)",
                         data=laudo_html.encode('utf-8'),
                         file_name=f"Laudo_GENUA_{st.session_state.paciente.replace(' ', '_')}.html",
                         mime="text/html",
+                        on_click="ignore",
                         type="primary",
                         width='stretch'
                     )

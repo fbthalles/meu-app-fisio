@@ -133,7 +133,7 @@ FENOTIPOS = {
 
 def normalizar_diagnostico(texto_diagnostico: str) -> dict:
     """Detecta o fenótipo clínico a partir do texto livre de diagnóstico."""
-    if not texto_diagnostico:
+    if not isinstance(texto_diagnostico, str) or not texto_diagnostico.strip():
         return {
             "fenotipo": "generico",
             "label": "Não especificado",

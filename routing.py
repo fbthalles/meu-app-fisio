@@ -1,4 +1,5 @@
 """GENUA | Roteamento: portal do cirurgião (deep-link) e persistência anti-logout mobile."""
+from services.regions import regiao_valida
 import base64
 import streamlit as st
 
@@ -68,7 +69,7 @@ def aplicar_roteamento():
         # Se o celular reconectou e tinha um paciente aberto, restaura direto no prontuário
         if "paciente" not in st.session_state and pac_salvo_url:
             st.session_state.paciente = pac_salvo_url
-            st.session_state.membro_ativo = "Joelho"
+            st.session_state.membro_ativo = regiao_valida(query_params.get("reg"))
             st.session_state.pagina = "painel_clinico"
             if mod_salvo_url in ["Avaliação Inicial 🔎", "Check-in Diário 📝", "Painel Analítico 📊"]:
                 st.session_state.modulo_ativo = mod_salvo_url
@@ -86,9 +87,12 @@ def aplicar_roteamento():
     if st.session_state.get("pagina") == "dados_paciente" and not st.session_state.get("paciente") and not paciente_alvo:
         st.query_params.pop("pac", None)
         st.query_params.pop("mod", None)
+        st.query_params.pop("reg", None)
+        st.query_params.pop("ep", None)
 
     # Sincroniza o paciente ativo na URL para proteção contínua
     if st.session_state.get("paciente") and not paciente_alvo:
+        st.query_params["reg"] = regiao_valida(st.session_state.get("membro_ativo"))
         if query_params.get("pac") != st.session_state.paciente:
             st.query_params["pac"] = st.session_state.paciente
     if st.session_state.get("paciente") and st.session_state.get("modulo_ativo") and not paciente_alvo:
@@ -99,7 +103,7 @@ def aplicar_roteamento():
     if paciente_alvo:
         st.session_state.autenticado = True
         st.session_state.paciente = paciente_alvo
-        st.session_state.membro_ativo = "Acesso Médico"
+        st.session_state.membro_ativo = regiao_valida(query_params.get("reg"))
         st.session_state.pagina = "painel_clinico"
         menu = "Painel Analítico 📊"
 
